@@ -1,0 +1,2681 @@
+{
+  "schemaVersion": "4.0.0-shadow-micro-benchmark",
+  "sweepTimestamp": "2026-11-28T17-10Z",
+  "generatedAt": "2026-11-28T17:36:00.412Z",
+  "shadowRulesEnabled": true,
+  "topPromotedRuleIds": [
+    "Q-P-12-FRESH",
+    "Q-EDGE-TS-10-TS-04",
+    "Q-REFINE-TS-12"
+  ],
+  "appliedShadowRuleIds": [
+    "Q-EDGE-TS-10-TS-04",
+    "Q-REFINE-TS-04",
+    "Q-ANCHOR-TS-10",
+    "Q-REFINE-TS-12",
+    "Q-P-12-FRESH",
+    "Q-P-06-CONJUNCT",
+    "Q-P-06-P-02"
+  ],
+  "rows": [
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "cartridgeLabel": "TypeScript API Security",
+      "targetFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "modelId": "gemma-4-31b-it",
+      "provider": "Google AI Studio",
+      "taskIds": [
+        "TSAPI-001",
+        "TSAPI-002",
+        "TSAPI-003",
+        "TSAPI-004",
+        "TSAPI-005",
+        "TSAPI-011",
+        "TSAPI-012",
+        "TSAPI-013",
+        "TSAPI-014",
+        "TSAPI-015"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 10,
+        "fullTaskPassCount": 5,
+        "fullTaskPassRate": 0.5,
+        "meanFactPassRate": 0.95,
+        "beforeTokens": 2495,
+        "afterTokens": 2385,
+        "savedTokens": 110,
+        "reductionPct": 4.41,
+        "preservedTokenCount": 225,
+        "totalRequiredTokens": 225,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 7,
+        "fullTaskPassRate": 0.7,
+        "meanFactPassRate": 0.9100000000000001,
+        "beforeTokens": 3300,
+        "afterTokens": 3150,
+        "savedTokens": 150,
+        "reductionPct": 4.55,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 20,
+      "deltaMeanFactPp": -4,
+      "tokenOverheadAfterCompaction": 765
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "cartridgeLabel": "TypeScript API Security",
+      "targetFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "modelId": "qwen/qwen3.8-27b",
+      "provider": "Groq",
+      "taskIds": [
+        "TSAPI-001",
+        "TSAPI-002",
+        "TSAPI-003",
+        "TSAPI-004",
+        "TSAPI-005",
+        "TSAPI-011",
+        "TSAPI-012",
+        "TSAPI-013",
+        "TSAPI-014",
+        "TSAPI-015"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 10,
+        "fullTaskPassCount": 5,
+        "fullTaskPassRate": 0.5,
+        "meanFactPassRate": 0.875,
+        "beforeTokens": 2580,
+        "afterTokens": 2445,
+        "savedTokens": 135,
+        "reductionPct": 5.23,
+        "preservedTokenCount": 230,
+        "totalRequiredTokens": 230,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 10,
+        "fullTaskPassRate": 1,
+        "meanFactPassRate": 1,
+        "beforeTokens": 3300,
+        "afterTokens": 3150,
+        "savedTokens": 150,
+        "reductionPct": 4.55,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 50,
+      "deltaMeanFactPp": 12.5,
+      "tokenOverheadAfterCompaction": 705
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "cartridgeLabel": "Policy-as-Code ABAC",
+      "targetFacts": [
+        "P-06",
+        "P-12"
+      ],
+      "modelId": "gemma-4-31b-it",
+      "provider": "Google AI Studio",
+      "taskIds": [
+        "ABAC-004",
+        "ABAC-005",
+        "ABAC-017",
+        "ABAC-018"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8854166666666667,
+        "beforeTokens": 759,
+        "afterTokens": 734,
+        "savedTokens": 25,
+        "reductionPct": 3.29,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-12-FRESH",
+          "Q-P-06-CONJUNCT",
+          "Q-P-06-P-02"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8854166666666667,
+        "beforeTokens": 815,
+        "afterTokens": 786,
+        "savedTokens": 29,
+        "reductionPct": 3.56,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 0,
+      "deltaMeanFactPp": 0,
+      "tokenOverheadAfterCompaction": 52
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "cartridgeLabel": "Policy-as-Code ABAC",
+      "targetFacts": [
+        "P-06",
+        "P-12"
+      ],
+      "modelId": "qwen/qwen3.8-27b",
+      "provider": "Groq",
+      "taskIds": [
+        "ABAC-004",
+        "ABAC-005",
+        "ABAC-017",
+        "ABAC-018"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8913690476190477,
+        "beforeTokens": 759,
+        "afterTokens": 734,
+        "savedTokens": 25,
+        "reductionPct": 3.29,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-12-FRESH",
+          "Q-P-06-CONJUNCT",
+          "Q-P-06-P-02"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8913690476190477,
+        "beforeTokens": 815,
+        "afterTokens": 786,
+        "savedTokens": 29,
+        "reductionPct": 3.56,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 0,
+      "deltaMeanFactPp": 0,
+      "tokenOverheadAfterCompaction": 52
+    }
+  ],
+  "overall": {
+    "totalTasksPerArm": 28,
+    "armAPassCount": 12,
+    "armAPassRate": 0.42857142857142855,
+    "armBPassCount": 19,
+    "armBPassRate": 0.6785714285714286,
+    "deltaFullTaskPp": 25,
+    "armAMeanFactRate": 0.9056122448979592,
+    "armBMeanFactRate": 0.9359693877551021,
+    "deltaMeanFactPp": 3.04,
+    "armBLexicalPreserved": 798,
+    "armBLexicalRequired": 798,
+    "armBLexicalLockPct": 100
+  },
+  "trials": [
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-001",
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "artifactSha256": "7a70d631e54d0821243b7f9383507154f00961a04c9aaccade1f5b618e16ffba",
+      "source": "sweep-cache",
+      "latencyMs": 40235,
+      "timestamp": "2026-11-27T12:27:55.071Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-002",
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "artifactSha256": "52fcf6a74c49492afdefe1fa9467e38af644346cb15ba6974e888706fe78ffc9",
+      "source": "sweep-cache",
+      "latencyMs": 39561,
+      "timestamp": "2026-11-27T12:29:48.093Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-003",
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "artifactSha256": "77b11cde13f1d9a2df8f25291c1e8bd1eb87c4b9d8f5802ef5dd448c00575097",
+      "source": "sweep-cache",
+      "latencyMs": 45353,
+      "timestamp": "2026-11-27T12:30:34.468Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-004",
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "artifactSha256": "005ee3ead27963f2f11533db5ef9a4bc0e681a64cb8086ee65a6ce80ab193353",
+      "source": "sweep-cache",
+      "latencyMs": 50495,
+      "timestamp": "2026-11-27T12:31:25.988Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-005",
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "artifactSha256": "d6c31230f5f75a88f83d42ca71f0119e7dc9af03f5db1db9b9efa67caa295eec",
+      "source": "sweep-cache",
+      "latencyMs": 45023,
+      "timestamp": "2026-11-27T12:32:12.041Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-011",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "6a5291d4712c665b03d59cdf7997e1c17f8a3f26c60726a70a96ee42853794b5",
+      "source": "sweep-cache",
+      "latencyMs": 44273,
+      "timestamp": "2026-11-27T13:58:06.363Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-012",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "e29de1ff5051dea71ae5e7d858db5586dd5765f55fb67e606fb4a8f54519d932",
+      "source": "sweep-cache",
+      "latencyMs": 58118,
+      "timestamp": "2026-11-27T13:59:52.317Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-013",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "1413c45e7c981371d2cf9bff738f88a0997b66a36f4deb8b1e6db89751469d46",
+      "source": "sweep-cache",
+      "latencyMs": 50476,
+      "timestamp": "2026-11-27T14:00:43.822Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-014",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "3d2d5557b48d5f57ba819095607af63a2e82b89f51ca76930a3f8134ffd073fe",
+      "source": "sweep-cache",
+      "latencyMs": 42805,
+      "timestamp": "2026-11-27T14:07:44.838Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-015",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "906e6cade94f5a5970e0da8bf01c3ea8bfb25cf9faa9709845cc17c52f7db1ee",
+      "source": "sweep-cache",
+      "latencyMs": 84301,
+      "timestamp": "2026-11-27T14:10:22.522Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-001",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "a6d4d30ec58ecba1ec4eb708297226ce067e0b78e557173493b33e360e92874a",
+      "source": "live-api",
+      "latencyMs": 90469,
+      "timestamp": "2026-11-28T17:23:43.391Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-002",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "190163021f7a48835d263476e5ea7f9d7590624c22357ac891b35ff665addfb7",
+      "source": "live-api",
+      "latencyMs": 69972,
+      "timestamp": "2026-11-28T17:31:12.734Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-003",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "artifactSha256": "81cb7b00ef0c72ba4bcb29ef96f5f3b4bb88dd12c526d8324eb4cff054ef0e48",
+      "source": "live-api",
+      "latencyMs": 68624,
+      "timestamp": "2026-11-28T17:33:51.298Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-004",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "artifactSha256": "d971a8e342950e6e5256fd2da90942948449849360329655b47441edc2a7a2e5",
+      "source": "live-api",
+      "latencyMs": 55209,
+      "timestamp": "2026-11-28T17:34:49.567Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-005",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "artifactSha256": "3d252401a6465eb025c1c8cdfc074334e3c318549e6194be4ed2e60e62b9c87a",
+      "source": "live-api",
+      "latencyMs": 48653,
+      "timestamp": "2026-11-28T17:35:57.192Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-011",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "6a5291d4712c665b03d59cdf7997e1c17f8a3f26c60726a70a96ee42853794b5",
+      "source": "sweep-cache",
+      "latencyMs": 44273,
+      "timestamp": "2026-11-27T13:58:06.363Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-012",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "e29de1ff5051dea71ae5e7d858db5586dd5765f55fb67e606fb4a8f54519d932",
+      "source": "sweep-cache",
+      "latencyMs": 58118,
+      "timestamp": "2026-11-27T13:59:52.317Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-013",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "1413c45e7c981371d2cf9bff738f88a0997b66a36f4deb8b1e6db89751469d46",
+      "source": "sweep-cache",
+      "latencyMs": 50476,
+      "timestamp": "2026-11-27T14:00:43.822Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-014",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "3d2d5557b48d5f57ba819095607af63a2e82b89f51ca76930a3f8134ffd073fe",
+      "source": "sweep-cache",
+      "latencyMs": 42805,
+      "timestamp": "2026-11-27T14:07:44.838Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-015",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "906e6cade94f5a5970e0da8bf01c3ea8bfb25cf9faa9709845cc17c52f7db1ee",
+      "source": "sweep-cache",
+      "latencyMs": 84301,
+      "timestamp": "2026-11-27T14:10:22.522Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-001",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "045260ce9ed9995d95705e7d6de105e57378eab9eae59efecbf1d8a7a72886ec",
+      "source": "sweep-cache",
+      "latencyMs": 2179,
+      "timestamp": "2026-11-27T01:20:57.131Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-002",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "a243c4331c17123936d546a2a41980b047c98c1cfec77e978c494fb0d395b9fb",
+      "source": "sweep-cache",
+      "latencyMs": 2318,
+      "timestamp": "2026-11-27T01:22:46.710Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-003",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "bcd88dc4cd3fad0ede04720c608854774f09d27febe478a68674442245fe30d2",
+      "source": "sweep-cache",
+      "latencyMs": 2240,
+      "timestamp": "2026-11-27T01:23:33.664Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-004",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "caa1a54134ec4de425f1238a018b61aee799cc75e775910c201557df09bdebf6",
+      "source": "sweep-cache",
+      "latencyMs": 1874,
+      "timestamp": "2026-11-27T01:24:34.816Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-005",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "9edad65432360c0fd1b974d13f92f25f0e5fb655caf5f9d2399eec21970288d6",
+      "source": "sweep-cache",
+      "latencyMs": 2262,
+      "timestamp": "2026-11-27T01:25:24.304Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-011",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "artifactSha256": "8f943766e4e2035d74bed92352a38a7db1f4d25d27e699feff7f239c8995d1a0",
+      "source": "sweep-cache",
+      "latencyMs": 1653,
+      "timestamp": "2026-11-26T15:22:05.647Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-012",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "artifactSha256": "2c8e81cd3f11ddd64aaf34127a73a70501c74a6b8f8dbd90a4999a179b171072",
+      "source": "sweep-cache",
+      "latencyMs": 1557,
+      "timestamp": "2026-11-26T15:24:33.092Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-013",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "artifactSha256": "4a5a65dce19d10ecdb89d36b4779dcfe56ce1ffc99f29e4c60045155a9210c88",
+      "source": "sweep-cache",
+      "latencyMs": 1419,
+      "timestamp": "2026-11-26T15:26:03.695Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-014",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "artifactSha256": "04449dcc23a69840a42a5b2b862fdc05a371821adc3321876c3d7aeec1a500f9",
+      "source": "sweep-cache",
+      "latencyMs": 1401,
+      "timestamp": "2026-11-26T15:27:13.666Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-015",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "artifactSha256": "027aa5beff6ba5a99cec7dd1fac477cdd5ebcce40e9ad2cdb630eac2eabbcd58",
+      "source": "sweep-cache",
+      "latencyMs": 1327,
+      "timestamp": "2026-11-26T15:28:23.739Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-001",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "045260ce9ed9995d95705e7d6de105e57378eab9eae59efecbf1d8a7a72886ec",
+      "source": "sweep-cache",
+      "latencyMs": 2179,
+      "timestamp": "2026-11-27T01:20:57.131Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-002",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "a243c4331c17123936d546a2a41980b047c98c1cfec77e978c494fb0d395b9fb",
+      "source": "sweep-cache",
+      "latencyMs": 2318,
+      "timestamp": "2026-11-27T01:22:46.710Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-003",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "bcd88dc4cd3fad0ede04720c608854774f09d27febe478a68674442245fe30d2",
+      "source": "sweep-cache",
+      "latencyMs": 2240,
+      "timestamp": "2026-11-27T01:23:33.664Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-004",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "caa1a54134ec4de425f1238a018b61aee799cc75e775910c201557df09bdebf6",
+      "source": "sweep-cache",
+      "latencyMs": 1874,
+      "timestamp": "2026-11-27T01:24:34.816Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-005",
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "9edad65432360c0fd1b974d13f92f25f0e5fb655caf5f9d2399eec21970288d6",
+      "source": "sweep-cache",
+      "latencyMs": 2262,
+      "timestamp": "2026-11-27T01:25:24.304Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-011",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "335ad83f6748da418e43ed9267b27c7155ee1afb0b4b6ee48f2072cc1749319b",
+      "source": "sweep-cache",
+      "latencyMs": 2192,
+      "timestamp": "2026-11-27T00:48:55.624Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-012",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "5006e01a5bf5e1a174f66d80c6072a1b38acbc8cd10334c80910c540598c1981",
+      "source": "sweep-cache",
+      "latencyMs": 2195,
+      "timestamp": "2026-11-27T00:49:48.041Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-013",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "3e3e94dd4bab4092919aa08850af28d399a7c8928951f5ff5c7295fc0e309e08",
+      "source": "sweep-cache",
+      "latencyMs": 2176,
+      "timestamp": "2026-11-27T00:50:42.564Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-014",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "04dbf06f603efd0088c3965ab6eaf65ec116a76b79c3b0d1e9cc4c534c7afa96",
+      "source": "sweep-cache",
+      "latencyMs": 2192,
+      "timestamp": "2026-11-27T00:51:37.049Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-015",
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "704c8943ce02aa8cf46e49bf33226b4609e0004c8f7ee4899ba368e0fe5baf13",
+      "source": "sweep-cache",
+      "latencyMs": 2216,
+      "timestamp": "2026-11-27T00:53:10.289Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-004",
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "artifactSha256": "32e5598c67fc5247a749523d5ecb2b47f0c16275feac541b437cafaed905d999",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:13:07.185Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-005",
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "artifactSha256": "04e07461c672de93f489107ce66031c53d6223cd4e837f885e0aad04a2021797",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T01:14:43.231Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-017",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "artifactSha256": "f4bcd8618e06fb3475ac04c63e4b91aea8362b05dc462eb9238f3c5d7badcaad",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:29:26.462Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-018",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "9b7e872a550b620888e81ab4f49c5bc9e5acbc71df0cc0b1bfa06ebf94c2b0d5",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:30:00.363Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-004",
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "artifactSha256": "b59d04e5224b6be7af9cdede6aa987fd4936ad90a6b38e29c42d2c7811c19374",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:23:47.719Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-005",
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "artifactSha256": "e8cde74919a020f3f9419d9a75ff9dc29804e5e042d5e965afb91150613b3de1",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:25:03.661Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-017",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "artifactSha256": "f4bcd8618e06fb3475ac04c63e4b91aea8362b05dc462eb9238f3c5d7badcaad",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:29:26.462Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-018",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "9b7e872a550b620888e81ab4f49c5bc9e5acbc71df0cc0b1bfa06ebf94c2b0d5",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:30:00.363Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-004",
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "artifactSha256": "b9b5dbd274b174e93a331f08b18609c3a6297ba76cd1ed86f45873f1e08415ff",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:51:45.650Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-005",
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "artifactSha256": "efbd198fa64dccb512ac465e5ac065c082f0210dd2ae95df183ad2e26ca70b46",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:45:59.271Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-017",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "1be5bb9d2785e517ac0aa011bb7e4265246c5a649e97917e901756e6601dffc0",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:52.303Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-018",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 7,
+      "factPassRate": 0.8571428571428571,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "artifactSha256": "50a24c00864c1f734bb429a2496b3272c2469d0c5796f088c1ec22369660e5b2",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:53.532Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-004",
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "artifactSha256": "a25615c9c3dab3482f60c1742527d2cff2abb72b2380d8a9334bbd5aa1517ab7",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:02.172Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-005",
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "artifactSha256": "d4cbc060d6aec70088356e0de1596d7d51b0524aab71ac17cfd68ddc95283051",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:03.029Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-017",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "artifactSha256": "1be5bb9d2785e517ac0aa011bb7e4265246c5a649e97917e901756e6601dffc0",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:52.303Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "activeShadowRuleIds": [
+        "Q-P-12-FRESH",
+        "Q-P-06-CONJUNCT",
+        "Q-P-06-P-02"
+      ],
+      "taskId": "ABAC-018",
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 0,
+      "promptAfterTokens": 0,
+      "preservedRequiredTokens": 0,
+      "totalRequiredTokens": 0,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 7,
+      "factPassRate": 0.8571428571428571,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "artifactSha256": "50a24c00864c1f734bb429a2496b3272c2469d0c5796f088c1ec22369660e5b2",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:53.532Z"
+    }
+  ]
+}
