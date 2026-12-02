@@ -35,6 +35,12 @@ import {
 import { extractRequiredTokens } from '../../src/v4/lexical-token-extractor.js';
 import { retrieveWithPrerequisites } from '../../src/v4/prerequisite-retriever.js';
 import {
+  buildClosedSchemaLockRule,
+  isShadowEnforcementEnabled,
+  selectFactGatedHardeningRules,
+  verifyPromotedShadowRule,
+} from '../../src/v4/redteam/shadow-enforcer.js';
+import {
   POLICY_VAULT_C_PATH,
   POLICY_VAULT_CID_AUTO_PATH,
   type PolicyAbacVaultFile,
@@ -395,6 +401,31 @@ export function parseCompactionCliFlags(argv: readonly string[]): {
   return {
     compact: argv.includes('--compact'),
     ...(maxContextTokens !== undefined ? { maxContextTokens } : {}),
+  };
+}
+
+/**
+ * Parses optional `--out-dir` and `--state-dir` isolation flags so sweep runs
+ * can write receipts, summaries, and state outside committed baseline directories.
+ */
+export function parseIsolationCliFlags(argv: readonly string[]): {
+  readonly outDir?: string;
+  readonly stateDir?: string;
+} {
+  const readFlag = (flag: string): string | undefined => {
+    const idx = argv.indexOf(flag);
+    if (idx < 0) return undefined;
+    const raw = argv[idx + 1]?.trim();
+    if (!raw || raw.startsWith('--')) {
+      throw new Error(`Invalid ${flag} value "${argv[idx + 1] ?? ''}". Expected a directory path.`);
+    }
+    return raw;
+  };
+  const outDir = readFlag('--out-dir');
+  const stateDir = readFlag('--state-dir');
+  return {
+    ...(outDir !== undefined ? { outDir } : {}),
+    ...(stateDir !== undefined ? { stateDir } : {}),
   };
 }
 
@@ -931,6 +962,7 @@ export async function runPolicyAbacPilot(options: {
   vaultCidAutoPath?: string;
   compact?: boolean;
   maxContextTokens?: number;
+  shadowRules?: boolean;
 } = {}): Promise<PilotSummaryReport> {
   const model = options.model ?? 'gemini-3.1-flash-lite';
   const provider = options.provider;
@@ -938,6 +970,7 @@ export async function runPolicyAbacPilot(options: {
   const delayMs = options.delayMs ?? 350;
   const compact = options.compact ?? false;
   const maxContextTokens = options.maxContextTokens;
+  const shadowRules = options.shadowRules ?? isShadowEnforcementEnabled();
   const modelSlug = slugifyModel(model);
   const runIdSlug = compact ? `${modelSlug}-compact` : modelSlug;
 
@@ -1094,12 +1127,46 @@ export async function runPolicyAbacPilot(options: {
               maxContextTokens,
             });
 
+      const hardeningSpecs = (() => {
+        if (!shadowRules || lessonsById === undefined) return [];
+        const schemaLockSpec = buildClosedSchemaLockRule({
+          taskId: task.id,
+          boundFacts: task.boundFacts,
+          testVectors: task.testVectors,
+        });
+        const lockCheck = verifyPromotedShadowRule(schemaLockSpec);
+        if (!lockCheck.valid) {
+          throw new Error(
+            `SHA-256 verification failed for ${schemaLockSpec.candidateId} on ${task.id}: ${lockCheck.reason}`
+          );
+        }
+        return [
+          schemaLockSpec,
+          ...selectFactGatedHardeningRules({
+            cartridgeId: 'policy-abac-v4',
+            boundFacts: task.boundFacts,
+            factGated: true,
+          }),
+        ];
+      })();
+
+      const abacShadowBlock =
+        hardeningSpecs.length > 0
+          ? `\n\nABAC HARDENING SHADOW RULES:\n${hardeningSpecs
+              .map((s) => `- [${s.candidateId}] ${s.statement}`)
+              .join('\n')}`
+          : '';
+      const addedShadowTokens = abacShadowBlock ? estimateTokens(abacShadowBlock) : 0;
+
       if (compactionAcc && retrievedRuleIds.length > 0) {
-        recordCompactionStat(compactionAcc, assembled);
+        recordCompactionStat(compactionAcc, {
+          ...assembled,
+          afterTokens: assembled.afterTokens + addedShadowTokens,
+        });
       }
 
       const effectiveRetrievedIds = assembled.includedRuleIds;
-      const systemPrompt = assembled.systemPrompt;
+      const systemPrompt = `${assembled.systemPrompt}${abacShadowBlock}`;
       const userPrompt = `Task ${task.id} (${task.domain}): ${task.title}\n${task.prompt}`;
 
       const gen = await generatePolicyViaLlm(model, systemPrompt, userPrompt, 0, provider);
@@ -1188,6 +1255,7 @@ export function parsePolicyPilotCliArgs(argv: string[]) {
     provider: rawProvider as PolicyProviderOverride | undefined,
     topK: topKIdx >= 0 && argv[topKIdx + 1] ? Number(argv[topKIdx + 1]) : 4,
     delayMs: delayIdx >= 0 && argv[delayIdx + 1] ? Number(argv[delayIdx + 1]) : 350,
+    shadowRules: argv.includes('--shadow-rules') || isShadowEnforcementEnabled(),
     ...parseCompactionCliFlags(argv),
   };
 }
