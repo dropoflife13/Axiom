@@ -28,9 +28,14 @@ import {
 import type { CanonicalRule } from '../../src/v4/domain-cartridge.js';
 import {
   computeArtifactSha256,
+  estimateTokens,
   evaluateLexicalIdentifierLock,
 } from '../../src/v4/hope/index.js';
 import { retrieveWithPrerequisites } from '../../src/v4/prerequisite-retriever.js';
+import {
+  isShadowEnforcementEnabled,
+  selectFactGatedHardeningRules,
+} from '../../src/v4/redteam/shadow-enforcer.js';
 import {
   TS_API_VAULT_C_PATH,
   TS_API_VAULT_CID_AUTO_PATH,
@@ -413,7 +418,7 @@ export async function generateTsHandlerViaLlm(
             { role: 'user', content: userPrompt },
           ],
           temperature,
-          max_tokens: Math.max(2048, profile.maxTokens),
+          max_tokens: Math.max(4096, profile.maxTokens),
           ...profile.extraRequestBody,
         }),
         signal: AbortSignal.timeout(Math.max(90_000, profile.timeoutMs)),
@@ -727,6 +732,7 @@ export async function runTsApiPilot(options: {
   vaultCidAutoPath?: string;
   compact?: boolean;
   maxContextTokens?: number;
+  shadowRules?: boolean;
 } = {}): Promise<TsApiPilotSummaryReport> {
   const model = options.model ?? 'gemini-3.1-flash-lite';
   const provider = options.provider;
@@ -734,6 +740,7 @@ export async function runTsApiPilot(options: {
   const delayMs = options.delayMs ?? 350;
   const compact = options.compact ?? false;
   const maxContextTokens = options.maxContextTokens;
+  const shadowRules = options.shadowRules ?? isShadowEnforcementEnabled();
   const modelSlug = slugifyModel(model);
   const runIdSlug = compact ? `${modelSlug}-compact` : modelSlug;
 
@@ -890,12 +897,31 @@ export async function runTsApiPilot(options: {
               maxContextTokens,
             });
 
+      const hardeningSpecs =
+        shadowRules && lessonsById !== undefined
+          ? selectFactGatedHardeningRules({
+              cartridgeId: 'ts-api-security-v4',
+              boundFacts: task.boundFacts,
+              factGated: true,
+            })
+          : [];
+      const tsShadowBlock =
+        hardeningSpecs.length > 0
+          ? `\n\nTSAPI HARDENING SHADOW RULES:\n${hardeningSpecs
+              .map((s) => `- [${s.candidateId}] ${s.statement}`)
+              .join('\n')}`
+          : '';
+      const addedShadowTokens = tsShadowBlock ? estimateTokens(tsShadowBlock) : 0;
+
       if (compactionAcc && retrievedRuleIds.length > 0) {
-        recordCompactionStat(compactionAcc, assembled);
+        recordCompactionStat(compactionAcc, {
+          ...assembled,
+          afterTokens: assembled.afterTokens + addedShadowTokens,
+        });
       }
 
       const effectiveRetrievedIds = assembled.includedRuleIds;
-      const systemPrompt = assembled.systemPrompt;
+      const systemPrompt = `${assembled.systemPrompt}${tsShadowBlock}`;
       const userPrompt = buildTsApiUserPrompt(task);
 
       const gen = await generateTsHandlerViaLlm(model, systemPrompt, userPrompt, 0, provider);
@@ -984,6 +1010,7 @@ export function parseTsApiPilotCliArgs(argv: string[]) {
     provider: rawProvider as TsApiProviderOverride | undefined,
     topK: topKIdx >= 0 && argv[topKIdx + 1] ? Number(argv[topKIdx + 1]) : 4,
     delayMs: delayIdx >= 0 && argv[delayIdx + 1] ? Number(argv[delayIdx + 1]) : 350,
+    shadowRules: argv.includes('--shadow-rules') || isShadowEnforcementEnabled(),
     ...parseCompactionCliFlags(argv),
   };
 }
