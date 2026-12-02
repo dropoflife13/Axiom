@@ -15,11 +15,17 @@ import {
 } from '../src/v4/redteam/slow-cook-gate.js';
 import {
   applyShadowRuleGuard,
+  buildClosedSchemaLockRule,
   computeShadowReceiptHash,
+  extractClosedSchemaAllowlist,
+  filterFactGatedShadowRules,
   isShadowEnforcementEnabled,
   loadVerifiedShadowRules,
+  PROMOTED_HARDENING_SHADOW_RULES,
+  selectFactGatedHardeningRules,
   selectPromotedSweepRules,
   SHADOW_RULE_HEADER,
+  verifyPromotedShadowRule,
   verifyShadowReceipt,
 } from '../src/v4/redteam/shadow-enforcer.js';
 
@@ -294,5 +300,142 @@ describe('Shadow Rule Enforcer (v4)', () => {
     expect(selection.reinforcementRules.map((r) => r.factId)).toEqual(
       expect.arrayContaining(['TS-04', 'TS-12', 'P-06'])
     );
+  });
+
+  it('filters shadow rules and prerequisite edges via Fact-Gated Rule Filtering (default enabled)', () => {
+    const candidateRules = [
+      { id: 'lesson-ts04', targetFact: 'TS-04' },
+      { id: 'lesson-ts12', targetFacts: ['TS-12'] },
+      { id: 'edge-ts10-ts04', srcFact: 'TS-10', dstFact: 'TS-04' },
+      { id: 'edge-p06-p02', srcFact: 'P-06', dstFact: 'P-02' },
+    ];
+
+    const gatedDefault = filterFactGatedShadowRules({
+      rules: candidateRules,
+      boundFacts: ['TS-04', 'TS-08'],
+    });
+    expect(gatedDefault.map((r) => r.id)).toEqual(['lesson-ts04', 'edge-ts10-ts04']);
+
+    const ungated = filterFactGatedShadowRules({
+      rules: candidateRules,
+      boundFacts: ['TS-04'],
+      factGated: false,
+    });
+    expect(ungated.map((r) => r.id)).toEqual([
+      'lesson-ts04',
+      'lesson-ts12',
+      'edge-ts10-ts04',
+      'edge-p06-p02',
+    ]);
+
+    expect(
+      selectFactGatedHardeningRules({
+        cartridgeId: 'policy-abac-v4',
+        boundFacts: ['P-01', 'P-06', 'P-07'],
+      })
+    ).toEqual([]);
+
+    expect(
+      selectFactGatedHardeningRules({
+        cartridgeId: 'policy-abac-v4',
+        boundFacts: ['P-06', 'P-08'],
+      }).map((r) => r.candidateId)
+    ).toEqual(['Q-ABAC-THRESHOLD-GUARD']);
+
+    expect(
+      selectFactGatedHardeningRules({
+        cartridgeId: 'policy-abac-v4',
+        boundFacts: ['P-06', 'P-12'],
+      }).map((r) => r.candidateId)
+    ).toEqual(['Q-ABAC-EXPLICIT-FORBID']);
+
+    expect(
+      selectFactGatedHardeningRules({
+        cartridgeId: 'ts-api-security-v4',
+        boundFacts: ['TS-02', 'TS-04'],
+      }).map((r) => r.candidateId)
+    ).toEqual(['Q-TS-02-SAFE-ERROR-MAP']);
+  });
+
+  it('extracts deterministic sorted Closed Schema-Lock allowlist with zero negative examples', () => {
+    const vectors = [
+      {
+        principal: { role: 'treasury_ops', tenant_id: 't1' },
+        resource: { type: 'Payout', tenant_id: 't1', amount: 500 },
+        context: { mfa_verified: true, session_age_sec: 120 },
+      },
+      {
+        principal: { role: 'auditor', id: 'u2', tenant_id: 't1' },
+        resource: { type: 'Payout', created_by: 'u1', tenant_id: 't1' },
+        context: { mfa_verified: true },
+      },
+    ];
+
+    const allowlist = extractClosedSchemaAllowlist(vectors);
+    expect(allowlist).toEqual([
+      'context.mfa_verified',
+      'context.session_age_sec',
+      'principal.id',
+      'principal.role',
+      'principal.tenant_id',
+      'resource.amount',
+      'resource.created_by',
+      'resource.tenant_id',
+      'resource.type',
+    ]);
+
+    const lockRule = buildClosedSchemaLockRule({
+      taskId: 'ABAC-004',
+      boundFacts: ['P-06', 'P-07'],
+      testVectors: vectors,
+    });
+    expect(lockRule.candidateId).toBe('Q-ABAC-SCHEMA-LOCK');
+    expect(lockRule.statement).toBe(
+      `CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [${allowlist.join(', ')}]. Any other attribute causes an immediate verifier error.`
+    );
+    expect(lockRule.statement).not.toContain('is_bot');
+    expect(lockRule.statement).not.toContain('is_locked');
+    expect(lockRule.statement).not.toContain('network_trusted');
+    expect(verifyPromotedShadowRule(lockRule).valid).toBe(true);
+  });
+
+  it('verifies SHA-256 digests on all promoted Round 6 rules and rejects tampered rules', () => {
+    const specs = Object.values(PROMOTED_HARDENING_SHADOW_RULES);
+    expect(specs.map((s) => s.candidateId).sort()).toEqual([
+      'Q-ABAC-EXPLICIT-FORBID',
+      'Q-ABAC-THRESHOLD-GUARD',
+      'Q-TS-02-SAFE-ERROR-MAP',
+    ]);
+
+    for (const spec of specs) {
+      const check = verifyPromotedShadowRule(spec);
+      expect(check.valid).toBe(true);
+      expect(check.reason).toBe('verified_promoted_shadow_rule');
+      expect(check.expectedSha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+
+    const tamperedStatement = {
+      ...PROMOTED_HARDENING_SHADOW_RULES['Q-TS-02-SAFE-ERROR-MAP'],
+      statement: 'Tampered rule statement.',
+    };
+    expect(verifyPromotedShadowRule(tamperedStatement).valid).toBe(false);
+    expect(verifyPromotedShadowRule(tamperedStatement).reason).toBe(
+      'statement_sha256_mismatch'
+    );
+
+    const badFormatHash = {
+      ...PROMOTED_HARDENING_SHADOW_RULES['Q-ABAC-EXPLICIT-FORBID'],
+      statementSha256: 'not-a-sha256',
+    };
+    expect(verifyPromotedShadowRule(badFormatHash).valid).toBe(false);
+    expect(verifyPromotedShadowRule(badFormatHash).reason).toBe('invalid_sha256_format');
+
+    expect(() =>
+      selectFactGatedHardeningRules({
+        cartridgeId: 'ts-api-security-v4',
+        boundFacts: ['TS-02'],
+        registry: { 'Q-TS-02-SAFE-ERROR-MAP': tamperedStatement },
+      })
+    ).toThrow(/SHA-256 verification failed/);
   });
 });

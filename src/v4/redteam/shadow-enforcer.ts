@@ -7,6 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { computeArtifactSha256, estimateTokens } from '../hope/index.js';
 import { computeCanonicalJsonSha256 } from '../hope/fast-clock.js';
 import { assertLoopbackTarget, isSafeLoopbackRedirect } from './loopback-guard.js';
 import type {
@@ -736,4 +737,232 @@ export function selectPromotedSweepRules(
     reinforcementRules: Object.freeze(reinforcementRules),
     allPromotedRules: Object.freeze(sortedAll.map((item) => item.summary)),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Graduated Round 6 Mechanics: Fact-Gated Filtering, Closed Schema-Lock,
+// and Verified Hardening Shadow Rule Registry
+// ---------------------------------------------------------------------------
+
+export type ShadowCartridgeId = 'ts-api-security-v4' | 'policy-abac-v4';
+
+export type PromotedHardeningRuleId =
+  | 'Q-TS-02-SAFE-ERROR-MAP'
+  | 'Q-ABAC-EXPLICIT-FORBID'
+  | 'Q-ABAC-THRESHOLD-GUARD';
+
+export interface PromotedShadowRuleSpec {
+  readonly candidateId: string;
+  readonly cartridgeId: ShadowCartridgeId;
+  readonly targetFacts: readonly string[];
+  readonly statement: string;
+  readonly statementSha256: string;
+  readonly chars: number;
+  readonly tokens: number;
+}
+
+export interface PromotedRuleVerificationResult {
+  readonly valid: boolean;
+  readonly expectedSha256: string;
+  readonly reason: string;
+}
+
+export interface FactGatedShadowRule {
+  readonly targetFacts?: readonly string[];
+  readonly targetFact?: string;
+  readonly srcFact?: string;
+  readonly dstFact?: string;
+}
+
+export interface AbacSchemaVectorLike {
+  readonly principal: Readonly<Record<string, unknown>>;
+  readonly resource: Readonly<Record<string, unknown>>;
+  readonly context: Readonly<Record<string, unknown>>;
+}
+
+const TS_02_SAFE_ERROR_MAP_STATEMENT =
+  'When formatting Zod or schema validation failures, always use (result.error.issues ?? []).map(...) (or a safe fallback array) and NEVER call unguarded .errors.map(...) on a potentially undefined property.';
+
+const ABAC_EXPLICIT_FORBID_STATEMENT =
+  'Whenever a deny condition applies to service accounts (principal.is_service_account == true), emit an explicit forbid rule rather than relying on implicit default-deny.';
+
+const ABAC_THRESHOLD_GUARD_STATEMENT =
+  'Enforce explicit strict boundary checks (forbid or permit guard) for every numeric or time threshold in the task spec (e.g., risk score > 30 must explicitly DENY; expired session windows must explicitly DENY), using ONLY the exact attribute names from the Closed Schema Allowlist.';
+
+function createFrozenPromotedRuleSpec(params: {
+  readonly candidateId: PromotedHardeningRuleId;
+  readonly cartridgeId: ShadowCartridgeId;
+  readonly targetFacts: readonly string[];
+  readonly statement: string;
+}): PromotedShadowRuleSpec {
+  return Object.freeze({
+    candidateId: params.candidateId,
+    cartridgeId: params.cartridgeId,
+    targetFacts: Object.freeze([...params.targetFacts]),
+    statement: params.statement,
+    statementSha256: computeArtifactSha256(params.statement),
+    chars: params.statement.length,
+    tokens: estimateTokens(params.statement),
+  });
+}
+
+export const PROMOTED_HARDENING_SHADOW_RULES: Readonly<
+  Record<PromotedHardeningRuleId, PromotedShadowRuleSpec>
+> = Object.freeze({
+  'Q-TS-02-SAFE-ERROR-MAP': createFrozenPromotedRuleSpec({
+    candidateId: 'Q-TS-02-SAFE-ERROR-MAP',
+    cartridgeId: 'ts-api-security-v4',
+    targetFacts: ['TS-02'],
+    statement: TS_02_SAFE_ERROR_MAP_STATEMENT,
+  }),
+  'Q-ABAC-EXPLICIT-FORBID': createFrozenPromotedRuleSpec({
+    candidateId: 'Q-ABAC-EXPLICIT-FORBID',
+    cartridgeId: 'policy-abac-v4',
+    targetFacts: ['P-12'],
+    statement: ABAC_EXPLICIT_FORBID_STATEMENT,
+  }),
+  'Q-ABAC-THRESHOLD-GUARD': createFrozenPromotedRuleSpec({
+    candidateId: 'Q-ABAC-THRESHOLD-GUARD',
+    cartridgeId: 'policy-abac-v4',
+    targetFacts: ['P-08'],
+    statement: ABAC_THRESHOLD_GUARD_STATEMENT,
+  }),
+});
+
+/**
+ * Verifies a promoted shadow rule's SHA-256 digest against its statement text.
+ */
+export function verifyPromotedShadowRule(
+  spec: PromotedShadowRuleSpec
+): PromotedRuleVerificationResult {
+  const expectedSha256 = computeArtifactSha256(spec.statement);
+  if (!isNonEmptyString(spec.statementSha256) || !SHA256_HEX_RE.test(spec.statementSha256)) {
+    return {
+      valid: false,
+      expectedSha256,
+      reason: 'invalid_sha256_format',
+    };
+  }
+  if (spec.statementSha256.toLowerCase() !== expectedSha256.toLowerCase()) {
+    return {
+      valid: false,
+      expectedSha256,
+      reason: 'statement_sha256_mismatch',
+    };
+  }
+  return {
+    valid: true,
+    expectedSha256,
+    reason: 'verified_promoted_shadow_rule',
+  };
+}
+
+/**
+ * Fact-Gated Rule Filtering (default enabled): keeps only shadow rules or prerequisite
+ * edges whose target facts or edge endpoints intersect the task's boundFacts.
+ */
+export function filterFactGatedShadowRules<T extends FactGatedShadowRule>(params: {
+  readonly rules: readonly T[];
+  readonly boundFacts: readonly string[];
+  readonly factGated?: boolean;
+}): readonly T[] {
+  const { rules, boundFacts, factGated = true } = params;
+  if (!factGated) {
+    return [...rules];
+  }
+  const boundSet = new Set(boundFacts);
+  return rules.filter((rule) => {
+    if (Array.isArray(rule.targetFacts) && rule.targetFacts.some((f) => boundSet.has(f))) {
+      return true;
+    }
+    if (typeof rule.targetFact === 'string' && boundSet.has(rule.targetFact)) {
+      return true;
+    }
+    if (typeof rule.srcFact === 'string' && boundSet.has(rule.srcFact)) {
+      return true;
+    }
+    if (typeof rule.dstFact === 'string' && boundSet.has(rule.dstFact)) {
+      return true;
+    }
+    return false;
+  });
+}
+
+/**
+ * Selects fact-gated hardening shadow rules for a cartridge and task boundFacts,
+ * verifying each matched rule's SHA-256 hash before returning it.
+ */
+export function selectFactGatedHardeningRules(params: {
+  readonly cartridgeId: ShadowCartridgeId;
+  readonly boundFacts: readonly string[];
+  readonly factGated?: boolean;
+  readonly registry?: Readonly<Record<string, PromotedShadowRuleSpec>>;
+}): readonly PromotedShadowRuleSpec[] {
+  const {
+    cartridgeId,
+    boundFacts,
+    factGated = true,
+    registry = PROMOTED_HARDENING_SHADOW_RULES,
+  } = params;
+  const cartridgeRules = Object.values(registry).filter(
+    (spec) => spec.cartridgeId === cartridgeId
+  );
+  const selected = filterFactGatedShadowRules({
+    rules: cartridgeRules,
+    boundFacts,
+    factGated,
+  });
+  for (const spec of selected) {
+    const check = verifyPromotedShadowRule(spec);
+    if (!check.valid) {
+      throw new Error(
+        `SHA-256 verification failed for promoted shadow rule ${spec.candidateId}: ${check.reason}`
+      );
+    }
+  }
+  return selected;
+}
+
+/**
+ * Deterministically collects all principal.*, resource.*, and context.* keys
+ * across a task's test vectors, deduplicated and sorted lexicographically.
+ */
+export function extractClosedSchemaAllowlist(
+  testVectors: readonly AbacSchemaVectorLike[]
+): readonly string[] {
+  const keys = new Set<string>();
+  for (const v of testVectors) {
+    for (const k of Object.keys(v.principal)) {
+      keys.add(`principal.${k}`);
+    }
+    for (const k of Object.keys(v.resource)) {
+      keys.add(`resource.${k}`);
+    }
+    for (const k of Object.keys(v.context)) {
+      keys.add(`context.${k}`);
+    }
+  }
+  return Object.freeze(Array.from(keys).sort());
+}
+
+/**
+ * Builds and SHA-256-hashes the per-task Closed Schema-Lock rule (Q-ABAC-SCHEMA-LOCK)
+ * with zero negative attribute examples.
+ */
+export function buildClosedSchemaLockRule(params: {
+  readonly taskId: string;
+  readonly boundFacts: readonly string[];
+  readonly testVectors: readonly AbacSchemaVectorLike[];
+}): PromotedShadowRuleSpec {
+  const keys = extractClosedSchemaAllowlist(params.testVectors);
+  const statement = `CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [${keys.join(', ')}]. Any other attribute causes an immediate verifier error.`;
+  return Object.freeze({
+    candidateId: 'Q-ABAC-SCHEMA-LOCK',
+    cartridgeId: 'policy-abac-v4',
+    targetFacts: Object.freeze([...params.boundFacts]),
+    statement,
+    statementSha256: computeArtifactSha256(statement),
+    chars: statement.length,
+    tokens: estimateTokens(statement),
+  });
 }
