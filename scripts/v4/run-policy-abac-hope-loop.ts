@@ -38,6 +38,7 @@ import {
   formatSummaryMarkdown,
   generatePolicyViaLlm,
   parseCompactionCliFlags,
+  parseIsolationCliFlags,
   rankRulesByPromptTfIdf,
   recordCompactionStat,
   summarizePilotCheckpoint,
@@ -145,6 +146,8 @@ export async function runPolicyAbacHopeLoop(options: {
   forceHopeArm?: boolean;
   compact?: boolean;
   maxContextTokens?: number;
+  outDir?: string;
+  stateDir?: string;
 } = {}): Promise<{
   receiptFile: PolicyAbacHopeReceiptFile;
   summary: ReturnType<typeof summarizePilotCheckpoint>;
@@ -156,11 +159,15 @@ export async function runPolicyAbacHopeLoop(options: {
   const forceHopeArm = options.forceHopeArm ?? false;
   const compact = options.compact ?? false;
   const maxContextTokens = options.maxContextTokens;
+  const customOutDir = Boolean(options.outDir?.trim());
+  const customStateDir = options.stateDir?.trim();
   const modelSlug = slugifyModel(model);
   const outputSlug = compact ? `${modelSlug}-compact` : modelSlug;
 
   const baseRunDir = path.resolve('.axiom-state', 'runs-v4', `policy-abac-${modelSlug}`);
-  const outRunDir = path.resolve('.axiom-state', 'runs-v4', `policy-abac-${outputSlug}`);
+  const outRunDir = customStateDir
+    ? path.resolve(customStateDir, `policy-abac-${outputSlug}`)
+    : path.resolve('.axiom-state', 'runs-v4', `policy-abac-${outputSlug}`);
   const outCheckpointPath = path.join(outRunDir, 'checkpoint.json');
   const baseCheckpointPath = path.join(baseRunDir, 'checkpoint.json');
   const checkpointPath =
@@ -168,12 +175,14 @@ export async function runPolicyAbacHopeLoop(options: {
       ? baseCheckpointPath
       : outCheckpointPath;
   const replayCachePath = path.join(outRunDir, 'hope-replay-cache.json');
-  const quarantineStatePath = path.resolve(
-    '.axiom-state',
-    'v4',
-    `policy-abac-hope-quarantine-${outputSlug}.json`
-  );
-  const outDir = path.resolve('out', 'v4');
+  const quarantineStatePath = customStateDir
+    ? path.join(outRunDir, 'quarantine.json')
+    : path.resolve(
+        '.axiom-state',
+        'v4',
+        `policy-abac-hope-quarantine-${outputSlug}.json`
+      );
+  const outDir = path.resolve(options.outDir?.trim() || path.join('out', 'v4'));
   const receiptOutPath = path.join(outDir, `policy-abac-${outputSlug}-hope-receipt.json`);
   const legacyGeminiReceiptPath = path.join(outDir, 'policy-abac-hope-receipt.json');
   const summaryJsonPath = path.join(outDir, `policy-abac-${outputSlug}-summary.json`);
@@ -666,7 +675,7 @@ export async function runPolicyAbacHopeLoop(options: {
   };
 
   fs.writeFileSync(receiptOutPath, `${JSON.stringify(receiptFile, null, 2)}\n`, 'utf8');
-  if (!compact && modelSlug === 'gemini-3-1-flash-lite') {
+  if (!customOutDir && !compact && modelSlug === 'gemini-3-1-flash-lite') {
     fs.writeFileSync(legacyGeminiReceiptPath, `${JSON.stringify(receiptFile, null, 2)}\n`, 'utf8');
   }
   console.log(`\n[HOPE] Wrote Slow Clock governance receipt to ${receiptOutPath}`);
@@ -808,6 +817,7 @@ export function parsePolicyHopeCliArgs(argv: string[]) {
     delayMs: delayIdx >= 0 && argv[delayIdx + 1] ? Number(argv[delayIdx + 1]) : 350,
     forceHopeArm: argv.includes('--force-hope-arm'),
     ...parseCompactionCliFlags(argv),
+    ...parseIsolationCliFlags(argv),
   };
 }
 

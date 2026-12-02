@@ -36,6 +36,7 @@ import {
   createCompactionAccumulator,
   finalizeCompactionStats,
   parseCompactionCliFlags,
+  parseIsolationCliFlags,
   recordCompactionStat,
   type CompactionStatsSummary,
 } from './run-policy-abac-pilot.js';
@@ -176,6 +177,8 @@ export async function runTsApiHopeLoop(options: {
   reuseReplayCache?: boolean;
   compact?: boolean;
   maxContextTokens?: number;
+  outDir?: string;
+  stateDir?: string;
 } = {}): Promise<{
   receiptFile: TsApiHopeReceiptFile;
   summary: ReturnType<typeof summarizeTsApiPilotCheckpoint>;
@@ -188,11 +191,15 @@ export async function runTsApiHopeLoop(options: {
   const reuseReplayCache = options.reuseReplayCache ?? false;
   const compact = options.compact ?? false;
   const maxContextTokens = options.maxContextTokens;
+  const customOutDir = Boolean(options.outDir?.trim());
+  const customStateDir = options.stateDir?.trim();
   const modelSlug = slugifyModel(model);
   const outputSlug = compact ? `${modelSlug}-compact` : modelSlug;
 
   const baseRunDir = path.resolve('.axiom-state', 'runs-v4', `ts-api-${modelSlug}`);
-  const outRunDir = path.resolve('.axiom-state', 'runs-v4', `ts-api-${outputSlug}`);
+  const outRunDir = customStateDir
+    ? path.resolve(customStateDir, `ts-api-${outputSlug}`)
+    : path.resolve('.axiom-state', 'runs-v4', `ts-api-${outputSlug}`);
   const outCheckpointPath = path.join(outRunDir, 'checkpoint.json');
   const baseCheckpointPath = path.join(baseRunDir, 'checkpoint.json');
   const checkpointPath =
@@ -200,12 +207,14 @@ export async function runTsApiHopeLoop(options: {
       ? baseCheckpointPath
       : outCheckpointPath;
   const replayCachePath = path.join(outRunDir, 'hope-replay-cache.json');
-  const quarantineStatePath = path.resolve(
-    '.axiom-state',
-    'v4',
-    `ts-api-hope-quarantine-${outputSlug}.json`
-  );
-  const outDir = path.resolve('out', 'v4');
+  const quarantineStatePath = customStateDir
+    ? path.join(outRunDir, 'quarantine.json')
+    : path.resolve(
+        '.axiom-state',
+        'v4',
+        `ts-api-hope-quarantine-${outputSlug}.json`
+      );
+  const outDir = path.resolve(options.outDir?.trim() || path.join('out', 'v4'));
   const receiptOutPath = path.join(outDir, `ts-api-${outputSlug}-hope-receipt.json`);
   const canonicalReceiptPath = path.join(outDir, 'ts-api-hope-receipt.json');
   const summaryJsonPath = path.join(outDir, `ts-api-${outputSlug}-summary.json`);
@@ -765,7 +774,7 @@ export async function runTsApiHopeLoop(options: {
   };
 
   fs.writeFileSync(receiptOutPath, `${JSON.stringify(receiptFile, null, 2)}\n`, 'utf8');
-  if (!compact && modelSlug === 'gemini-3-1-flash-lite') {
+  if (!customOutDir && !compact && modelSlug === 'gemini-3-1-flash-lite') {
     fs.writeFileSync(canonicalReceiptPath, `${JSON.stringify(receiptFile, null, 2)}\n`, 'utf8');
   }
   console.log(`\n[HOPE] Wrote Slow Clock governance receipt to ${receiptOutPath}`);
@@ -943,6 +952,7 @@ export function parseTsApiHopeCliArgs(argv: string[]) {
     forceHopeArm: argv.includes('--force-hope-arm'),
     reuseReplayCache: argv.includes('--reuse-replay-cache'),
     ...parseCompactionCliFlags(argv),
+    ...parseIsolationCliFlags(argv),
   };
 }
 
