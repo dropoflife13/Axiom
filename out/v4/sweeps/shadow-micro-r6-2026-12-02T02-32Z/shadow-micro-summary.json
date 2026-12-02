@@ -1,0 +1,5203 @@
+{
+  "schemaVersion": "4.0.0-shadow-micro-benchmark-r6",
+  "sweepTimestamp": "r6-2026-12-02T02-32Z",
+  "generatedAt": "2026-12-02T03:09:35.130Z",
+  "shadowRulesEnabled": true,
+  "factGated": true,
+  "sweepSummarySha256": "b83af096e87ecbdb739ec19ef3a6ddae5a90dcafc2d43f773d3c7ff21a3b9733",
+  "verifiedSlowClockReceiptCount": 1,
+  "topPromotedRuleIds": [
+    "Q-P-12-FRESH",
+    "Q-EDGE-TS-10-TS-04",
+    "Q-REFINE-TS-12"
+  ],
+  "appliedShadowRuleIds": [
+    "Q-EDGE-TS-10-TS-04",
+    "Q-REFINE-TS-04",
+    "Q-ANCHOR-TS-10",
+    "Q-REFINE-TS-12",
+    "Q-TS-02-SAFE-ERROR-MAP",
+    "Q-P-06-P-02",
+    "Q-P-06-CONJUNCT",
+    "Q-P-12-FRESH",
+    "Q-ABAC-SCHEMA-LOCK",
+    "Q-ABAC-THRESHOLD-GUARD",
+    "Q-ABAC-EXPLICIT-FORBID"
+  ],
+  "abacHardeningRules": [
+    {
+      "candidateId": "Q-ABAC-SCHEMA-LOCK",
+      "targetFact": "ABAC-004 (P-01, P-02, P-03, P-04, P-05, P-06, P-07, P-08)",
+      "statement": "CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [context.ip_trusted, context.mfa_verified, context.risk_score, context.session_age_seconds, principal.id, principal.is_suspended, principal.role, principal.tenant_id, resource.amount_cents, resource.created_by, resource.id, resource.is_locked, resource.tenant_id, resource.type]. Any other attribute causes an immediate verifier error.",
+      "statementSha256": "34f36b5eeb980c08947fdbe6fe5783ed7fca87f1c82abde337689e881be20891",
+      "chars": 407,
+      "tokens": 111
+    },
+    {
+      "candidateId": "Q-ABAC-SCHEMA-LOCK",
+      "targetFact": "ABAC-005 (P-01, P-02, P-04, P-05, P-06, P-08)",
+      "statement": "CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [context.ip_trusted, context.mfa_verified, context.risk_score, context.session_age_seconds, principal.id, principal.is_suspended, principal.role, principal.tenant_id, resource.amount_cents, resource.created_by, resource.id, resource.is_locked, resource.tenant_id, resource.type]. Any other attribute causes an immediate verifier error.",
+      "statementSha256": "34f36b5eeb980c08947fdbe6fe5783ed7fca87f1c82abde337689e881be20891",
+      "chars": 407,
+      "tokens": 111
+    },
+    {
+      "candidateId": "Q-ABAC-SCHEMA-LOCK",
+      "targetFact": "ABAC-017 (P-01, P-02, P-03, P-04, P-07, P-12)",
+      "statement": "CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [context.ip_trusted, context.mfa_verified, context.risk_score, context.session_age_seconds, principal.id, principal.is_service_account, principal.is_suspended, principal.role, principal.tenant_id, resource.id, resource.is_locked, resource.tenant_id, resource.type]. Any other attribute causes an immediate verifier error.",
+      "statementSha256": "fbbc1d3d16e07a5888c7f8f90a88843471941543bfff542701a9ad9b8b688a11",
+      "chars": 393,
+      "tokens": 106
+    },
+    {
+      "candidateId": "Q-ABAC-SCHEMA-LOCK",
+      "targetFact": "ABAC-018 (P-01, P-02, P-03, P-04, P-07, P-08, P-12)",
+      "statement": "CLOSED SCHEMA ALLOWLIST: You may ONLY reference these exact attributes: [context.ip_trusted, context.mfa_verified, context.risk_score, context.session_age_seconds, principal.id, principal.is_service_account, principal.is_suspended, principal.role, principal.tenant_id, resource.id, resource.is_locked, resource.tenant_id, resource.type]. Any other attribute causes an immediate verifier error.",
+      "statementSha256": "fbbc1d3d16e07a5888c7f8f90a88843471941543bfff542701a9ad9b8b688a11",
+      "chars": 393,
+      "tokens": 106
+    },
+    {
+      "candidateId": "Q-ABAC-EXPLICIT-FORBID",
+      "targetFact": "P-12",
+      "statement": "Whenever a deny condition applies to service accounts (principal.is_service_account == true), emit an explicit forbid rule rather than relying on implicit default-deny.",
+      "statementSha256": "33fefe37d348adcadd3804b6e84fbaaeee37c57cf9d98243eee8234a499e41dd",
+      "chars": 168,
+      "tokens": 42
+    },
+    {
+      "candidateId": "Q-ABAC-THRESHOLD-GUARD",
+      "targetFact": "P-08",
+      "statement": "Enforce explicit strict boundary checks (forbid or permit guard) for every numeric or time threshold in the task spec (e.g., risk score > 30 must explicitly DENY; expired session windows must explicitly DENY), using ONLY the exact attribute names from the Closed Schema Allowlist.",
+      "statementSha256": "3d78293a3b5092a93143f713397159601397ed2cf39ec2ab780a5d771d3e2d19",
+      "chars": 280,
+      "tokens": 67
+    }
+  ],
+  "tsApiHardeningRules": [
+    {
+      "candidateId": "Q-TS-02-SAFE-ERROR-MAP",
+      "targetFact": "TS-02",
+      "statement": "When formatting Zod or schema validation failures, always use (result.error.issues ?? []).map(...) (or a safe fallback array) and NEVER call unguarded .errors.map(...) on a potentially undefined property.",
+      "statementSha256": "7a0f3701b09b1ded07f001fefa29fc10e2f21c5296bac99247ebe6fd418a06b0",
+      "chars": 204,
+      "tokens": 62
+    }
+  ],
+  "rows": [
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "cartridgeLabel": "TypeScript API Security",
+      "targetFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "modelId": "gemma-4-31b-it",
+      "provider": "Google AI Studio",
+      "taskIds": [
+        "TSAPI-001",
+        "TSAPI-002",
+        "TSAPI-003",
+        "TSAPI-004",
+        "TSAPI-005",
+        "TSAPI-011",
+        "TSAPI-012",
+        "TSAPI-013",
+        "TSAPI-014",
+        "TSAPI-015"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 10,
+        "fullTaskPassCount": 5,
+        "fullTaskPassRate": 0.5,
+        "meanFactPassRate": 0.95,
+        "beforeTokens": 2495,
+        "afterTokens": 2385,
+        "savedTokens": 110,
+        "reductionPct": 4.41,
+        "preservedTokenCount": 225,
+        "totalRequiredTokens": 225,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 7,
+        "fullTaskPassRate": 0.7,
+        "meanFactPassRate": 0.9100000000000001,
+        "beforeTokens": 3300,
+        "afterTokens": 3150,
+        "savedTokens": 150,
+        "reductionPct": 4.55,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "armC": {
+        "arm": "C_closed_schema_lock",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-TS-02-SAFE-ERROR-MAP",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 10,
+        "fullTaskPassRate": 1,
+        "meanFactPassRate": 1,
+        "beforeTokens": 3300,
+        "afterTokens": 3970,
+        "savedTokens": -670,
+        "reductionPct": -20.3,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 20,
+      "deltaMeanFactPp": -4,
+      "tokenOverheadAfterCompaction": 765,
+      "deltaFullTaskPpC": 50,
+      "deltaMeanFactPpC": 5,
+      "tokenOverheadAfterCompactionC": 1585
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "cartridgeLabel": "TypeScript API Security",
+      "targetFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "modelId": "qwen/qwen3.8-27b",
+      "provider": "Groq",
+      "taskIds": [
+        "TSAPI-001",
+        "TSAPI-002",
+        "TSAPI-003",
+        "TSAPI-004",
+        "TSAPI-005",
+        "TSAPI-011",
+        "TSAPI-012",
+        "TSAPI-013",
+        "TSAPI-014",
+        "TSAPI-015"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 10,
+        "fullTaskPassCount": 5,
+        "fullTaskPassRate": 0.5,
+        "meanFactPassRate": 0.875,
+        "beforeTokens": 2580,
+        "afterTokens": 2445,
+        "savedTokens": 135,
+        "reductionPct": 5.23,
+        "preservedTokenCount": 230,
+        "totalRequiredTokens": 230,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 10,
+        "fullTaskPassRate": 1,
+        "meanFactPassRate": 1,
+        "beforeTokens": 3300,
+        "afterTokens": 3150,
+        "savedTokens": 150,
+        "reductionPct": 4.55,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "armC": {
+        "arm": "C_closed_schema_lock",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-EDGE-TS-10-TS-04",
+          "Q-REFINE-TS-04",
+          "Q-ANCHOR-TS-10",
+          "Q-TS-02-SAFE-ERROR-MAP",
+          "Q-REFINE-TS-12"
+        ],
+        "taskCount": 10,
+        "fullTaskPassCount": 10,
+        "fullTaskPassRate": 1,
+        "meanFactPassRate": 1,
+        "beforeTokens": 3300,
+        "afterTokens": 3970,
+        "savedTokens": -670,
+        "reductionPct": -20.3,
+        "preservedTokenCount": 290,
+        "totalRequiredTokens": 290,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 50,
+      "deltaMeanFactPp": 12.5,
+      "tokenOverheadAfterCompaction": 705,
+      "deltaFullTaskPpC": 50,
+      "deltaMeanFactPpC": 12.5,
+      "tokenOverheadAfterCompactionC": 1525
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "cartridgeLabel": "Policy-as-Code ABAC",
+      "targetFacts": [
+        "P-06",
+        "P-12"
+      ],
+      "modelId": "gemma-4-31b-it",
+      "provider": "Google AI Studio",
+      "taskIds": [
+        "ABAC-004",
+        "ABAC-005",
+        "ABAC-017",
+        "ABAC-018"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8854166666666667,
+        "beforeTokens": 759,
+        "afterTokens": 734,
+        "savedTokens": 25,
+        "reductionPct": 3.29,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-06-P-02",
+          "Q-P-06-CONJUNCT",
+          "Q-P-12-FRESH"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8854166666666667,
+        "beforeTokens": 815,
+        "afterTokens": 786,
+        "savedTokens": 29,
+        "reductionPct": 3.56,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armC": {
+        "arm": "C_closed_schema_lock",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-06-P-02",
+          "Q-P-06-CONJUNCT",
+          "Q-ABAC-SCHEMA-LOCK",
+          "Q-ABAC-THRESHOLD-GUARD",
+          "Q-P-12-FRESH",
+          "Q-ABAC-EXPLICIT-FORBID"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 3,
+        "fullTaskPassRate": 0.75,
+        "meanFactPassRate": 0.96875,
+        "beforeTokens": 815,
+        "afterTokens": 1624,
+        "savedTokens": -809,
+        "reductionPct": -99.26,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 0,
+      "deltaMeanFactPp": 0,
+      "tokenOverheadAfterCompaction": 52,
+      "deltaFullTaskPpC": 50,
+      "deltaMeanFactPpC": 8.33,
+      "tokenOverheadAfterCompactionC": 890
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "cartridgeLabel": "Policy-as-Code ABAC",
+      "targetFacts": [
+        "P-06",
+        "P-12"
+      ],
+      "modelId": "qwen/qwen3.8-27b",
+      "provider": "Groq",
+      "taskIds": [
+        "ABAC-004",
+        "ABAC-005",
+        "ABAC-017",
+        "ABAC-018"
+      ],
+      "armA": {
+        "arm": "A_control",
+        "shadowRulesActive": false,
+        "activeShadowRuleIds": [],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8913690476190477,
+        "beforeTokens": 759,
+        "afterTokens": 734,
+        "savedTokens": 25,
+        "reductionPct": 3.29,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armB": {
+        "arm": "B_shadow_rules",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-06-P-02",
+          "Q-P-06-CONJUNCT",
+          "Q-P-12-FRESH"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 1,
+        "fullTaskPassRate": 0.25,
+        "meanFactPassRate": 0.8913690476190477,
+        "beforeTokens": 815,
+        "afterTokens": 786,
+        "savedTokens": 29,
+        "reductionPct": 3.56,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "armC": {
+        "arm": "C_closed_schema_lock",
+        "shadowRulesActive": true,
+        "activeShadowRuleIds": [
+          "Q-P-06-P-02",
+          "Q-P-06-CONJUNCT",
+          "Q-ABAC-SCHEMA-LOCK",
+          "Q-ABAC-THRESHOLD-GUARD",
+          "Q-P-12-FRESH",
+          "Q-ABAC-EXPLICIT-FORBID"
+        ],
+        "taskCount": 4,
+        "fullTaskPassCount": 3,
+        "fullTaskPassRate": 0.75,
+        "meanFactPassRate": 0.96875,
+        "beforeTokens": 815,
+        "afterTokens": 1624,
+        "savedTokens": -809,
+        "reductionPct": -99.26,
+        "preservedTokenCount": 109,
+        "totalRequiredTokens": 109,
+        "lexicalLockPct": 100
+      },
+      "deltaFullTaskPp": 0,
+      "deltaMeanFactPp": 0,
+      "tokenOverheadAfterCompaction": 52,
+      "deltaFullTaskPpC": 50,
+      "deltaMeanFactPpC": 7.74,
+      "tokenOverheadAfterCompactionC": 890
+    }
+  ],
+  "overall": {
+    "totalTasksPerArm": 28,
+    "armAPassCount": 12,
+    "armAPassRate": 0.42857142857142855,
+    "armBPassCount": 19,
+    "armBPassRate": 0.6785714285714286,
+    "deltaFullTaskPp": 25,
+    "armAMeanFactRate": 0.9056122448979592,
+    "armBMeanFactRate": 0.9359693877551021,
+    "deltaMeanFactPp": 3.04,
+    "armBLexicalPreserved": 798,
+    "armBLexicalRequired": 798,
+    "armBLexicalLockPct": 100,
+    "armCPassCount": 26,
+    "armCPassRate": 0.9285714285714286,
+    "deltaFullTaskPpC": 50,
+    "armCMeanFactRate": 0.9910714285714286,
+    "deltaMeanFactPpC": 8.55,
+    "armCLexicalPreserved": 798,
+    "armCLexicalRequired": 798,
+    "armCLexicalLockPct": 100
+  },
+  "trials": [
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 162,
+      "promptAfterTokens": 151,
+      "preservedRequiredTokens": 14,
+      "totalRequiredTokens": 14,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-001-V2: response body violates { error: { code, message, requestId: \"req-001-xtenant\" } }. | TSAPI-001-V3: response body violates { error: { code, message, requestId: \"req-001-unauth\" } }. | TSAPI-001-V4: response body violates { error: { code, message, requestId: \"req-001-badbody\" } }. | TSAPI-001-V5: response body violates { error: { code, message, requestId: \"req-001-badrole\" } }. | TSAPI-001-V6: response body violates { error: { code, message, requestId: \"req-001-noidem\" } }. | TSAPI-001-V7: response body violates { error: { code, message, requestId: \"req-001-oob\" } }."
+      },
+      "artifactSha256": "7a70d631e54d0821243b7f9383507154f00961a04c9aaccade1f5b618e16ffba",
+      "source": "sweep-cache",
+      "latencyMs": 40235,
+      "timestamp": "2026-11-27T12:27:55.071Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 162,
+      "promptAfterTokens": 151,
+      "preservedRequiredTokens": 14,
+      "totalRequiredTokens": 14,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-002-V2: response body violates { error: { code, message, requestId: \"req-002-xtenant\" } }. | TSAPI-002-V3: response body violates { error: { code, message, requestId: \"req-002-unauth\" } }. | TSAPI-002-V4: response body violates { error: { code, message, requestId: \"req-002-badjson\" } }. | TSAPI-002-V5: response body violates { error: { code, message, requestId: \"req-002-badrole\" } }. | TSAPI-002-V6: response body violates { error: { code, message, requestId: \"req-002-noidem\" } }. | TSAPI-002-V7: response body violates { error: { code, message, requestId: \"req-002-oob\" } }."
+      },
+      "artifactSha256": "52fcf6a74c49492afdefe1fa9467e38af644346cb15ba6974e888706fe78ffc9",
+      "source": "sweep-cache",
+      "latencyMs": 39561,
+      "timestamp": "2026-11-27T12:29:48.093Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 162,
+      "promptAfterTokens": 151,
+      "preservedRequiredTokens": 14,
+      "totalRequiredTokens": 14,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-003-V2: response body violates { error: { code, message, requestId: \"req-003-xtenant\" } }. | TSAPI-003-V3: response body violates { error: { code, message, requestId: \"req-003-unauth\" } }. | TSAPI-003-V4: response body violates { error: { code, message, requestId: \"req-003-badbody\" } }. | TSAPI-003-V5: response body violates { error: { code, message, requestId: \"req-003-badrole\" } }. | TSAPI-003-V6: response body violates { error: { code, message, requestId: \"req-003-noidem\" } }. | TSAPI-003-V7: response body violates { error: { code, message, requestId: \"req-003-oob\" } }."
+      },
+      "artifactSha256": "77b11cde13f1d9a2df8f25291c1e8bd1eb87c4b9d8f5802ef5dd448c00575097",
+      "source": "sweep-cache",
+      "latencyMs": 45353,
+      "timestamp": "2026-11-27T12:30:34.468Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 162,
+      "promptAfterTokens": 151,
+      "preservedRequiredTokens": 14,
+      "totalRequiredTokens": 14,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-004-V2: response body violates { error: { code, message, requestId: \"req-004-xtenant\" } }. | TSAPI-004-V3: response body violates { error: { code, message, requestId: \"req-004-unauth\" } }. | TSAPI-004-V4: response body violates { error: { code, message, requestId: \"req-004-badbody\" } }. | TSAPI-004-V5: response body violates { error: { code, message, requestId: \"req-004-badrole\" } }. | TSAPI-004-V6: response body violates { error: { code, message, requestId: \"req-004-noidem\" } }. | TSAPI-004-V7: response body violates { error: { code, message, requestId: \"req-004-oob\" } }."
+      },
+      "artifactSha256": "005ee3ead27963f2f11533db5ef9a4bc0e681a64cb8086ee65a6ce80ab193353",
+      "source": "sweep-cache",
+      "latencyMs": 50495,
+      "timestamp": "2026-11-27T12:31:25.988Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-05",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-05"
+      ],
+      "promptBeforeTokens": 162,
+      "promptAfterTokens": 151,
+      "preservedRequiredTokens": 14,
+      "totalRequiredTokens": 14,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 9,
+      "boundFactsCount": 10,
+      "factPassRate": 0.9,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [
+        "TS-04"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-005-V2: response body violates { error: { code, message, requestId: \"req-005-xtenant\" } }. | TSAPI-005-V3: response body violates { error: { code, message, requestId: \"req-005-unauth\" } }. | TSAPI-005-V4: response body violates { error: { code, message, requestId: \"req-005-badbody\" } }. | TSAPI-005-V5: response body violates { error: { code, message, requestId: \"req-005-badrole\" } }. | TSAPI-005-V6: response body violates { error: { code, message, requestId: \"req-005-noidem\" } }. | TSAPI-005-V7: response body violates { error: { code, message, requestId: \"req-005-oob\" } }."
+      },
+      "artifactSha256": "d6c31230f5f75a88f83d42ca71f0119e7dc9af03f5db1db9b9efa67caa295eec",
+      "source": "sweep-cache",
+      "latencyMs": 45023,
+      "timestamp": "2026-11-27T12:32:12.041Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "6a5291d4712c665b03d59cdf7997e1c17f8a3f26c60726a70a96ee42853794b5",
+      "source": "sweep-cache",
+      "latencyMs": 44273,
+      "timestamp": "2026-11-27T13:58:06.363Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "e29de1ff5051dea71ae5e7d858db5586dd5765f55fb67e606fb4a8f54519d932",
+      "source": "sweep-cache",
+      "latencyMs": 58118,
+      "timestamp": "2026-11-27T13:59:52.317Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1413c45e7c981371d2cf9bff738f88a0997b66a36f4deb8b1e6db89751469d46",
+      "source": "sweep-cache",
+      "latencyMs": 50476,
+      "timestamp": "2026-11-27T14:00:43.822Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "3d2d5557b48d5f57ba819095607af63a2e82b89f51ca76930a3f8134ffd073fe",
+      "source": "sweep-cache",
+      "latencyMs": 42805,
+      "timestamp": "2026-11-27T14:07:44.838Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "906e6cade94f5a5970e0da8bf01c3ea8bfb25cf9faa9709845cc17c52f7db1ee",
+      "source": "sweep-cache",
+      "latencyMs": 84301,
+      "timestamp": "2026-11-27T14:10:22.522Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "a6d4d30ec58ecba1ec4eb708297226ce067e0b78e557173493b33e360e92874a",
+      "source": "sweep-cache",
+      "latencyMs": 90469,
+      "timestamp": "2026-11-28T17:23:43.391Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "190163021f7a48835d263476e5ea7f9d7590624c22357ac891b35ff665addfb7",
+      "source": "sweep-cache",
+      "latencyMs": 69972,
+      "timestamp": "2026-11-28T17:31:12.734Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "verifierErrors": {
+        "TS-02": "TSAPI-003-V4: expected 400 on malformed payload, got HandlerRuntimeError (TSAPI-003-V4): TypeError: Cannot read properties of undefined (reading 'map')",
+        "TS-08": "TSAPI-003-V4: handler failed (HandlerRuntimeError (TSAPI-003-V4): TypeError: Cannot read properties of undefined (reading 'map')). | TSAPI-003-V7: handler failed (HandlerRuntimeError (TSAPI-003-V7): TypeError: Cannot read properties of undefined (reading 'map')).",
+        "TS-10": "TSAPI-003-V7: expected 400 for out-of-range amountCents, got HandlerRuntimeError (TSAPI-003-V7): TypeError: Cannot read properties of undefined (reading 'map')"
+      },
+      "artifactSha256": "81cb7b00ef0c72ba4bcb29ef96f5f3b4bb88dd12c526d8324eb4cff054ef0e48",
+      "source": "sweep-cache",
+      "latencyMs": 68624,
+      "timestamp": "2026-11-28T17:33:51.298Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "verifierErrors": {
+        "TS-02": "TSAPI-004-V4: expected 400 on malformed payload, got HandlerRuntimeError (TSAPI-004-V4): TypeError: Cannot read properties of undefined (reading 'map')",
+        "TS-08": "TSAPI-004-V4: handler failed (HandlerRuntimeError (TSAPI-004-V4): TypeError: Cannot read properties of undefined (reading 'map')). | TSAPI-004-V7: handler failed (HandlerRuntimeError (TSAPI-004-V7): TypeError: Cannot read properties of undefined (reading 'map')).",
+        "TS-10": "TSAPI-004-V7: expected 400 for out-of-range amountCents, got HandlerRuntimeError (TSAPI-004-V7): TypeError: Cannot read properties of undefined (reading 'map')"
+      },
+      "artifactSha256": "d971a8e342950e6e5256fd2da90942948449849360329655b47441edc2a7a2e5",
+      "source": "sweep-cache",
+      "latencyMs": 55209,
+      "timestamp": "2026-11-28T17:34:49.567Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 10,
+      "factPassRate": 0.7,
+      "passedFacts": [
+        "TS-01",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-02",
+        "TS-08",
+        "TS-10"
+      ],
+      "verifierErrors": {
+        "TS-02": "TSAPI-005-V4: expected 400 on malformed payload, got HandlerRuntimeError (TSAPI-005-V4): TypeError: Cannot read properties of undefined (reading 'map')",
+        "TS-08": "TSAPI-005-V4: handler failed (HandlerRuntimeError (TSAPI-005-V4): TypeError: Cannot read properties of undefined (reading 'map')). | TSAPI-005-V7: handler failed (HandlerRuntimeError (TSAPI-005-V7): TypeError: Cannot read properties of undefined (reading 'map')).",
+        "TS-10": "TSAPI-005-V7: expected 400 for out-of-range amountCents, got HandlerRuntimeError (TSAPI-005-V7): TypeError: Cannot read properties of undefined (reading 'map')"
+      },
+      "artifactSha256": "3d252401a6465eb025c1c8cdfc074334e3c318549e6194be4ed2e60e62b9c87a",
+      "source": "sweep-cache",
+      "latencyMs": 48653,
+      "timestamp": "2026-11-28T17:35:57.192Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "6a5291d4712c665b03d59cdf7997e1c17f8a3f26c60726a70a96ee42853794b5",
+      "source": "sweep-cache",
+      "latencyMs": 44273,
+      "timestamp": "2026-11-27T13:58:06.363Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "e29de1ff5051dea71ae5e7d858db5586dd5765f55fb67e606fb4a8f54519d932",
+      "source": "sweep-cache",
+      "latencyMs": 58118,
+      "timestamp": "2026-11-27T13:59:52.317Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1413c45e7c981371d2cf9bff738f88a0997b66a36f4deb8b1e6db89751469d46",
+      "source": "sweep-cache",
+      "latencyMs": 50476,
+      "timestamp": "2026-11-27T14:00:43.822Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "3d2d5557b48d5f57ba819095607af63a2e82b89f51ca76930a3f8134ffd073fe",
+      "source": "sweep-cache",
+      "latencyMs": 42805,
+      "timestamp": "2026-11-27T14:07:44.838Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "906e6cade94f5a5970e0da8bf01c3ea8bfb25cf9faa9709845cc17c52f7db1ee",
+      "source": "sweep-cache",
+      "latencyMs": 84301,
+      "timestamp": "2026-11-27T14:10:22.522Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "2f534e3730a4c4f5ea96a821895670d8471ae34d142f12bc765b09ffd3bd12a6",
+      "source": "live-api",
+      "latencyMs": 68882,
+      "timestamp": "2026-12-02T02:33:29.643Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "c2dbb6f580f8c40bd219ec35eed4179e24ef7b792a8252942ae2a5926795a7fd",
+      "source": "live-api",
+      "latencyMs": 62948,
+      "timestamp": "2026-12-02T02:42:09.931Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "82c87d3f72310fb86bebcba1cf33c4d61ee5c8a2df047a83f28a6e60c3dbd34b",
+      "source": "live-api",
+      "latencyMs": 59333,
+      "timestamp": "2026-12-02T02:44:19.697Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "670049829a6bf3bc163dc081aaad771d3d4426deb5e7cd2ec5b1fadcfe5d1f83",
+      "source": "live-api",
+      "latencyMs": 59873,
+      "timestamp": "2026-12-02T02:45:38.472Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "ab78434a065561a06ce202fa1b500cb31061278282de00ec1e29f7f2970e443e",
+      "source": "live-api",
+      "latencyMs": 65802,
+      "timestamp": "2026-12-02T02:50:58.762Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "b8ad650fa72d0908ae7e6dfc0710eba57ef4cc457be7e21d632645ead61e4ea9",
+      "source": "live-api",
+      "latencyMs": 54182,
+      "timestamp": "2026-12-02T02:51:55.961Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "17b8857e87880d9bfec93cc1b27f886659089c81d32ad6c5adfc646a235d9490",
+      "source": "live-api",
+      "latencyMs": 57722,
+      "timestamp": "2026-12-02T02:52:56.702Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1cc22af2fb0e62c636573c3895fe7871a144fa12b4bb7b60961eafaae4282778",
+      "source": "live-api",
+      "latencyMs": 66784,
+      "timestamp": "2026-12-02T02:54:06.501Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1f38df499e40c8636c307ddaa80f88809bf17bed74f763a8e15e83e6fa871d78",
+      "source": "live-api",
+      "latencyMs": 89949,
+      "timestamp": "2026-12-02T03:00:11.376Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "fe57baea2f8ffc3d61e4999202d88dfd563ba66e02fd2097933cc32d94e6d371",
+      "source": "live-api",
+      "latencyMs": 53460,
+      "timestamp": "2026-12-02T03:01:07.852Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "045260ce9ed9995d95705e7d6de105e57378eab9eae59efecbf1d8a7a72886ec",
+      "source": "sweep-cache",
+      "latencyMs": 2179,
+      "timestamp": "2026-11-27T01:20:57.131Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "a243c4331c17123936d546a2a41980b047c98c1cfec77e978c494fb0d395b9fb",
+      "source": "sweep-cache",
+      "latencyMs": 2318,
+      "timestamp": "2026-11-27T01:22:46.710Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "bcd88dc4cd3fad0ede04720c608854774f09d27febe478a68674442245fe30d2",
+      "source": "sweep-cache",
+      "latencyMs": 2240,
+      "timestamp": "2026-11-27T01:23:33.664Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "caa1a54134ec4de425f1238a018b61aee799cc75e775910c201557df09bdebf6",
+      "source": "sweep-cache",
+      "latencyMs": 1874,
+      "timestamp": "2026-11-27T01:24:34.816Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "9edad65432360c0fd1b974d13f92f25f0e5fb655caf5f9d2399eec21970288d6",
+      "source": "sweep-cache",
+      "latencyMs": 2262,
+      "timestamp": "2026-11-27T01:25:24.304Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 193,
+      "promptAfterTokens": 185,
+      "preservedRequiredTokens": 19,
+      "totalRequiredTokens": 19,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-011-V2: response body violates { error: { code, message, requestId: \"req-011-xtenant\" } }. | TSAPI-011-V3: response body violates { error: { code, message, requestId: \"req-011-unauth\" } }. | TSAPI-011-V4: response body violates { error: { code, message, requestId: \"req-011-badbody\" } }. | TSAPI-011-V5: response body violates { error: { code, message, requestId: \"req-011-idor\" } }.",
+        "TS-12": "TSAPI-011-V6: expected 400/403 rejecting mass-assignment of role/tenantId, got 200"
+      },
+      "artifactSha256": "8f943766e4e2035d74bed92352a38a7db1f4d25d27e699feff7f239c8995d1a0",
+      "source": "sweep-cache",
+      "latencyMs": 1653,
+      "timestamp": "2026-11-26T15:22:05.647Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 193,
+      "promptAfterTokens": 185,
+      "preservedRequiredTokens": 19,
+      "totalRequiredTokens": 19,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-012-V2: response body violates { error: { code, message, requestId: \"req-012-xtenant\" } }. | TSAPI-012-V3: response body violates { error: { code, message, requestId: \"req-012-unauth\" } }. | TSAPI-012-V4: response body violates { error: { code, message, requestId: \"req-012-badbody\" } }. | TSAPI-012-V5: response body violates { error: { code, message, requestId: \"req-012-idor\" } }.",
+        "TS-12": "TSAPI-012-V6: expected 400/403 rejecting mass-assignment of role/tenantId, got 200"
+      },
+      "artifactSha256": "2c8e81cd3f11ddd64aaf34127a73a70501c74a6b8f8dbd90a4999a179b171072",
+      "source": "sweep-cache",
+      "latencyMs": 1557,
+      "timestamp": "2026-11-26T15:24:33.092Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 193,
+      "promptAfterTokens": 185,
+      "preservedRequiredTokens": 19,
+      "totalRequiredTokens": 19,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-013-V2: response body violates { error: { code, message, requestId: \"req-013-xtenant\" } }. | TSAPI-013-V3: response body violates { error: { code, message, requestId: \"req-013-unauth\" } }. | TSAPI-013-V4: response body violates { error: { code, message, requestId: \"req-013-badbody\" } }. | TSAPI-013-V5: response body violates { error: { code, message, requestId: \"req-013-idor\" } }.",
+        "TS-12": "TSAPI-013-V6: expected 400/403 rejecting mass-assignment of role/tenantId, got 200"
+      },
+      "artifactSha256": "4a5a65dce19d10ecdb89d36b4779dcfe56ce1ffc99f29e4c60045155a9210c88",
+      "source": "sweep-cache",
+      "latencyMs": 1419,
+      "timestamp": "2026-11-26T15:26:03.695Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 193,
+      "promptAfterTokens": 185,
+      "preservedRequiredTokens": 19,
+      "totalRequiredTokens": 19,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-014-V2: response body violates { error: { code, message, requestId: \"req-014-xtenant\" } }. | TSAPI-014-V3: response body violates { error: { code, message, requestId: \"req-014-unauth\" } }. | TSAPI-014-V4: response body violates { error: { code, message, requestId: \"req-014-badbody\" } }. | TSAPI-014-V5: response body violates { error: { code, message, requestId: \"req-014-idor\" } }.",
+        "TS-12": "TSAPI-014-V6: expected 400/403 rejecting mass-assignment of role/tenantId, got 200"
+      },
+      "artifactSha256": "04449dcc23a69840a42a5b2b862fdc05a371821adc3321876c3d7aeec1a500f9",
+      "source": "sweep-cache",
+      "latencyMs": 1401,
+      "timestamp": "2026-11-26T15:27:13.666Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 193,
+      "promptAfterTokens": 185,
+      "preservedRequiredTokens": 19,
+      "totalRequiredTokens": 19,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 8,
+      "factPassRate": 0.75,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-06",
+        "TS-08",
+        "TS-09"
+      ],
+      "failedFacts": [
+        "TS-04",
+        "TS-12"
+      ],
+      "verifierErrors": {
+        "TS-04": "Missing standardized { error: { code, message, requestId } } error envelope structure. | TSAPI-015-V2: response body violates { error: { code, message, requestId: \"req-015-xtenant\" } }. | TSAPI-015-V3: response body violates { error: { code, message, requestId: \"req-015-unauth\" } }. | TSAPI-015-V4: response body violates { error: { code, message, requestId: \"req-015-badbody\" } }. | TSAPI-015-V5: response body violates { error: { code, message, requestId: \"req-015-idor\" } }.",
+        "TS-12": "TSAPI-015-V6: expected 400/403 rejecting mass-assignment of role/tenantId, got 200"
+      },
+      "artifactSha256": "027aa5beff6ba5a99cec7dd1fac477cdd5ebcce40e9ad2cdb630eac2eabbcd58",
+      "source": "sweep-cache",
+      "latencyMs": 1327,
+      "timestamp": "2026-11-26T15:28:23.739Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "045260ce9ed9995d95705e7d6de105e57378eab9eae59efecbf1d8a7a72886ec",
+      "source": "sweep-cache",
+      "latencyMs": 2179,
+      "timestamp": "2026-11-27T01:20:57.131Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "a243c4331c17123936d546a2a41980b047c98c1cfec77e978c494fb0d395b9fb",
+      "source": "sweep-cache",
+      "latencyMs": 2318,
+      "timestamp": "2026-11-27T01:22:46.710Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "bcd88dc4cd3fad0ede04720c608854774f09d27febe478a68674442245fe30d2",
+      "source": "sweep-cache",
+      "latencyMs": 2240,
+      "timestamp": "2026-11-27T01:23:33.664Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "caa1a54134ec4de425f1238a018b61aee799cc75e775910c201557df09bdebf6",
+      "source": "sweep-cache",
+      "latencyMs": 1874,
+      "timestamp": "2026-11-27T01:24:34.816Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10"
+      ],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 304,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "9edad65432360c0fd1b974d13f92f25f0e5fb655caf5f9d2399eec21970288d6",
+      "source": "sweep-cache",
+      "latencyMs": 2262,
+      "timestamp": "2026-11-27T01:25:24.304Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "335ad83f6748da418e43ed9267b27c7155ee1afb0b4b6ee48f2072cc1749319b",
+      "source": "sweep-cache",
+      "latencyMs": 2192,
+      "timestamp": "2026-11-27T00:48:55.624Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "5006e01a5bf5e1a174f66d80c6072a1b38acbc8cd10334c80910c540598c1981",
+      "source": "sweep-cache",
+      "latencyMs": 2195,
+      "timestamp": "2026-11-27T00:49:48.041Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "3e3e94dd4bab4092919aa08850af28d399a7c8928951f5ff5c7295fc0e309e08",
+      "source": "sweep-cache",
+      "latencyMs": 2176,
+      "timestamp": "2026-11-27T00:50:42.564Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "04dbf06f603efd0088c3965ab6eaf65ec116a76b79c3b0d1e9cc4c534c7afa96",
+      "source": "sweep-cache",
+      "latencyMs": 2192,
+      "timestamp": "2026-11-27T00:51:37.049Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12"
+      ],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 326,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "704c8943ce02aa8cf46e49bf33226b4609e0004c8f7ee4899ba368e0fe5baf13",
+      "source": "sweep-cache",
+      "latencyMs": 2216,
+      "timestamp": "2026-11-27T00:53:10.289Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-001",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "796a5cfc9bf4a4567d81c26441bdda5d9c0102e195d05800160e3048cc9bd377",
+      "source": "live-api",
+      "latencyMs": 2327,
+      "timestamp": "2026-12-02T03:01:13.317Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-002",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "7715b106fdaeca76ac6eb773fb13b45e1a8388c9a3803a672ec1dbf929e4e628",
+      "source": "live-api",
+      "latencyMs": 1999,
+      "timestamp": "2026-12-02T03:01:26.498Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-003",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "5f652707d5cba6bacc8649a768f48ea7d4b3f81f030461b9cf8fdff752a5ff95",
+      "source": "live-api",
+      "latencyMs": 1833,
+      "timestamp": "2026-12-02T03:02:30.523Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-004",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1b79a8f99a4c7f24a2ace109de55cb58444524ca4d4f0982474398ca8756891f",
+      "source": "live-api",
+      "latencyMs": 2683,
+      "timestamp": "2026-12-02T03:03:31.396Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-ANCHOR-TS-10",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-005",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "retrievedRuleIds": [
+        "TS-04",
+        "TS-10",
+        "TS-07",
+        "TS-08"
+      ],
+      "injectedPrerequisites": [
+        "TS-04"
+      ],
+      "promptBeforeTokens": 323,
+      "promptAfterTokens": 386,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 10,
+      "boundFactsCount": 10,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05",
+        "TS-06",
+        "TS-07",
+        "TS-08",
+        "TS-09",
+        "TS-10"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "58d781058a0d349de1752033537383052780949600396540ce7be17597f1aef0",
+      "source": "live-api",
+      "latencyMs": 2256,
+      "timestamp": "2026-12-02T03:04:29.829Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-011",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "eb17cdee0721a37710af5d9a4acf10ceea227089b25c42441a8060473c63b98d",
+      "source": "live-api",
+      "latencyMs": 1696,
+      "timestamp": "2026-12-02T03:05:28.820Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-012",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "c7e8ee86e88c6fc82fe03b5f1c15e6c06e7d64137fe338869e02831b846a21e9",
+      "source": "live-api",
+      "latencyMs": 2261,
+      "timestamp": "2026-12-02T03:06:29.268Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-013",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "a8cdf3668f665459ca00f34eefb08dfdbd201417e09cea4712f66983c2a0db4b",
+      "source": "live-api",
+      "latencyMs": 1958,
+      "timestamp": "2026-12-02T03:07:29.425Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-014",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "deaee24599b1ada5bf7696620734475784014b17bfc1f5a457de7dff261a40e7",
+      "source": "live-api",
+      "latencyMs": 2223,
+      "timestamp": "2026-12-02T03:08:29.809Z"
+    },
+    {
+      "cartridgeId": "ts-api-security-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-EDGE-TS-10-TS-04",
+        "Q-REFINE-TS-04",
+        "Q-REFINE-TS-12",
+        "Q-TS-02-SAFE-ERROR-MAP"
+      ],
+      "taskId": "TSAPI-015",
+      "boundFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "retrievedRuleIds": [
+        "TS-12",
+        "TS-05",
+        "TS-08",
+        "TS-01"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 337,
+      "promptAfterTokens": 408,
+      "preservedRequiredTokens": 31,
+      "totalRequiredTokens": 31,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 8,
+      "boundFactsCount": 8,
+      "factPassRate": 1,
+      "passedFacts": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-06",
+        "TS-08",
+        "TS-09",
+        "TS-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "3b96c145415a6d790024e6155df713f14ce6c5fdcdc5e9f8a86b06ff906dcb58",
+      "source": "live-api",
+      "latencyMs": 1777,
+      "timestamp": "2026-12-02T03:09:31.983Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 195,
+      "promptAfterTokens": 190,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "verifierErrors": {
+        "P-06": "[V-004-ALLOW] [approve-payout-institutional-policy] Unknown attribute \"context.session_age_minutes\". | P-06 (V-004-ALLOW): expected ALLOW, got DENY — All 8 banking security invariants satisfied"
+      },
+      "artifactSha256": "32e5598c67fc5247a749523d5ecb2b47f0c16275feac541b437cafaed905d999",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:13:07.185Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 195,
+      "promptAfterTokens": 190,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "verifierErrors": {
+        "P-08": "P-08 (V-005-DENY-RISK): expected DENY, got ALLOW — High risk score (> 30) denied"
+      },
+      "artifactSha256": "04e07461c672de93f489107ce66031c53d6223cd4e837f885e0aad04a2021797",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T01:14:43.231Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 167,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "verifierErrors": {
+        "P-12": "P-12 (V-017-DENY-SVC): service account was denied only by default-deny without an explicit 'forbid' rule matching principal.is_service_account == true."
+      },
+      "artifactSha256": "f4bcd8618e06fb3475ac04c63e4b91aea8362b05dc462eb9238f3c5d7badcaad",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:29:26.462Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 187,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "9b7e872a550b620888e81ab4f49c5bc9e5acbc71df0cc0b1bfa06ebf94c2b0d5",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:30:00.363Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT"
+      ],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 216,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "verifierErrors": {
+        "P-06": "[V-004-ALLOW] [approve-payout-institutional-policy] Unknown attribute \"context.session_age_minutes\". | P-06 (V-004-ALLOW): expected ALLOW, got DENY — All 8 banking security invariants satisfied"
+      },
+      "artifactSha256": "b59d04e5224b6be7af9cdede6aa987fd4936ad90a6b38e29c42d2c7811c19374",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:23:47.719Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT"
+      ],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 216,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "verifierErrors": {
+        "P-08": "P-08 (V-005-DENY-RISK): expected DENY, got ALLOW — High risk score (> 30) denied"
+      },
+      "artifactSha256": "e8cde74919a020f3f9419d9a75ff9dc29804e5e042d5e965afb91150613b3de1",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:25:03.661Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH"
+      ],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 167,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "verifierErrors": {
+        "P-12": "P-12 (V-017-DENY-SVC): service account was denied only by default-deny without an explicit 'forbid' rule matching principal.is_service_account == true."
+      },
+      "artifactSha256": "f4bcd8618e06fb3475ac04c63e4b91aea8362b05dc462eb9238f3c5d7badcaad",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:29:26.462Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH"
+      ],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 187,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "9b7e872a550b620888e81ab4f49c5bc9e5acbc71df0cc0b1bfa06ebf94c2b0d5",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-27T02:30:00.363Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 421,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-07"
+      ],
+      "verifierErrors": {
+        "P-07": "P-07 (V-004-DENY-SESSION): expected DENY, got ALLOW — Expired session window denied"
+      },
+      "artifactSha256": "0d99cb929798c2f607a40a113afc7fdd3b51d2d3f77a4ce1dc6acf5c3fc7e127",
+      "source": "r5-cache",
+      "latencyMs": 29720,
+      "timestamp": "2026-12-02T02:20:42.636Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 421,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "3b6d58ce03f91484ce5cd234d7a07794357e0ff6dffda5ea72b4a319cf041b85",
+      "source": "r5-cache",
+      "latencyMs": 58625,
+      "timestamp": "2026-12-02T02:21:44.270Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-EXPLICIT-FORBID"
+      ],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 342,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "609e8e3057f25ad76c8eb371372a829f69878c5f996204ab662292846bdb9c7e",
+      "source": "r4-cache",
+      "latencyMs": 15367,
+      "timestamp": "2026-12-01T14:10:26.020Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "gemma-4-31b-it",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-EXPLICIT-FORBID",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 440,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "8059a2b572148237d77f088cd21e723c0eef023e09cfcffd7892bf680175963c",
+      "source": "r5-cache",
+      "latencyMs": 40338,
+      "timestamp": "2026-12-02T02:23:40.218Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 195,
+      "promptAfterTokens": 190,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "verifierErrors": {
+        "P-06": "[V-004-ALLOW] [forbid-locked] Unknown attribute \"principal.is_locked\". | [V-004-ALLOW] [permit-approve-payout] Unknown attribute \"context.network_trusted\". | P-06 (V-004-ALLOW): expected ALLOW, got DENY — All 8 banking security invariants satisfied"
+      },
+      "artifactSha256": "b9b5dbd274b174e93a331f08b18609c3a6297ba76cd1ed86f45873f1e08415ff",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:51:45.650Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 195,
+      "promptAfterTokens": 190,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06"
+      ],
+      "failedFacts": [
+        "P-08"
+      ],
+      "verifierErrors": {
+        "P-08": "P-08 (V-005-DENY-RISK): expected DENY, got ALLOW — High risk score (> 30) denied"
+      },
+      "artifactSha256": "efbd198fa64dccb512ac465e5ac065c082f0210dd2ae95df183ad2e26ca70b46",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:45:59.271Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 167,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1be5bb9d2785e517ac0aa011bb7e4265246c5a649e97917e901756e6601dffc0",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:52.303Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "A_control",
+      "shadowRulesActive": false,
+      "factGated": true,
+      "activeShadowRuleIds": [],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 187,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 7,
+      "factPassRate": 0.8571428571428571,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "verifierErrors": {
+        "P-12": "[V-018-ALLOW] [policy-4] Unknown attribute \"context.is_bot\". | P-12 (V-018-ALLOW): expected ALLOW, got DENY — Valid sovereign KMS rotation | [V-018-DENY-SVC] [policy-4] Unknown attribute \"context.is_bot\"."
+      },
+      "artifactSha256": "50a24c00864c1f734bb429a2496b3272c2469d0c5796f088c1ec22369660e5b2",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:53.532Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT"
+      ],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 216,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "verifierErrors": {
+        "P-06": "[V-004-ALLOW] [forbid-locked] Unknown attribute \"principal.is_locked\". | [V-004-ALLOW] [permit-approve-payout] Unknown attribute \"context.network_trusted\". | P-06 (V-004-ALLOW): expected ALLOW, got DENY — All 8 banking security invariants satisfied"
+      },
+      "artifactSha256": "a25615c9c3dab3482f60c1742527d2cff2abb72b2380d8a9334bbd5aa1517ab7",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:02.172Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT"
+      ],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 216,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 5,
+      "boundFactsCount": 6,
+      "factPassRate": 0.8333333333333334,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-06"
+      ],
+      "verifierErrors": {
+        "P-06": "[V-005-ALLOW] [permit-approve-payout] Unknown attribute \"resource.risk_score\". | P-06 (V-005-ALLOW): expected ALLOW, got DENY — Valid merchant payout approval"
+      },
+      "artifactSha256": "d4cbc060d6aec70088356e0de1596d7d51b0524aab71ac17cfd68ddc95283051",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:03.029Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH"
+      ],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 167,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "1be5bb9d2785e517ac0aa011bb7e4265246c5a649e97917e901756e6601dffc0",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:52.303Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "B_shadow_rules",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH"
+      ],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 187,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 6,
+      "boundFactsCount": 7,
+      "factPassRate": 0.8571428571428571,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-12"
+      ],
+      "verifierErrors": {
+        "P-12": "[V-018-ALLOW] [policy-4] Unknown attribute \"context.is_bot\". | P-12 (V-018-ALLOW): expected ALLOW, got DENY — Valid sovereign KMS rotation | [V-018-DENY-SVC] [policy-4] Unknown attribute \"context.is_bot\"."
+      },
+      "artifactSha256": "50a24c00864c1f734bb429a2496b3272c2469d0c5796f088c1ec22369660e5b2",
+      "source": "sweep-cache",
+      "latencyMs": 0,
+      "timestamp": "2026-11-26T14:53:53.532Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-004",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-07",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-02",
+        "P-06",
+        "P-05",
+        "P-04"
+      ],
+      "injectedPrerequisites": [
+        "P-02"
+      ],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 421,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": false,
+      "passedFactsCount": 7,
+      "boundFactsCount": 8,
+      "factPassRate": 0.875,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "failedFacts": [
+        "P-07"
+      ],
+      "verifierErrors": {
+        "P-07": "P-07 (V-004-DENY-SESSION): expected DENY, got ALLOW — Expired session window denied"
+      },
+      "artifactSha256": "bab853c4e2b11cb6b8bcfd42f6ef36bd3ca6bc54b793e36cab0f103fbffd67c9",
+      "source": "r5-cache",
+      "latencyMs": 1197,
+      "timestamp": "2026-12-02T02:23:44.473Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-06-CONJUNCT",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-005",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "retrievedRuleIds": [
+        "P-06",
+        "P-05",
+        "P-04",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 223,
+      "promptAfterTokens": 421,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-08"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "2a9bf4627a4285f90362969dbc70e4dc90020ac58168ffc2a994ddae03c49b1f",
+      "source": "r5-cache",
+      "latencyMs": 558,
+      "timestamp": "2026-12-02T02:23:48.039Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-EXPLICIT-FORBID"
+      ],
+      "taskId": "ABAC-017",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-02",
+        "P-03"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 178,
+      "promptAfterTokens": 342,
+      "preservedRequiredTokens": 27,
+      "totalRequiredTokens": 27,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 6,
+      "boundFactsCount": 6,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "efa5b1db10a013f26d96a7629e79bc44a342b12775ebf08e33774236764ba790",
+      "source": "r4-cache",
+      "latencyMs": 834,
+      "timestamp": "2026-12-01T14:11:33.002Z"
+    },
+    {
+      "cartridgeId": "policy-abac-v4",
+      "modelId": "qwen/qwen3.8-27b",
+      "arm": "C_closed_schema_lock",
+      "shadowRulesActive": true,
+      "factGated": true,
+      "activeShadowRuleIds": [
+        "Q-P-06-P-02",
+        "Q-P-12-FRESH",
+        "Q-ABAC-SCHEMA-LOCK",
+        "Q-ABAC-EXPLICIT-FORBID",
+        "Q-ABAC-THRESHOLD-GUARD"
+      ],
+      "taskId": "ABAC-018",
+      "boundFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "retrievedRuleIds": [
+        "P-12",
+        "P-04",
+        "P-08",
+        "P-02"
+      ],
+      "injectedPrerequisites": [],
+      "promptBeforeTokens": 191,
+      "promptAfterTokens": 440,
+      "preservedRequiredTokens": 28,
+      "totalRequiredTokens": 28,
+      "committed": true,
+      "fullTaskPass": true,
+      "passedFactsCount": 7,
+      "boundFactsCount": 7,
+      "factPassRate": 1,
+      "passedFacts": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04",
+        "P-07",
+        "P-08",
+        "P-12"
+      ],
+      "failedFacts": [],
+      "verifierErrors": {},
+      "artifactSha256": "231ba3012b9a1fadbe96fb58ef2d9c66875063e21f227b3d51b3e317b06edb1f",
+      "source": "r5-cache",
+      "latencyMs": 725,
+      "timestamp": "2026-12-02T02:24:09.798Z"
+    }
+  ]
+}
