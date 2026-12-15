@@ -111,6 +111,8 @@ export interface HeldoutTrialRecord {
   readonly failedFacts: readonly string[];
   readonly verifierErrors: Readonly<Record<string, string>>;
   readonly artifactSha256: string;
+  readonly outputLines: number;
+  readonly outputTokens: number;
   readonly source: 'sweep-cache' | 'heldout-cache' | 'live-api';
   readonly latencyMs: number;
   readonly timestamp: string;
@@ -628,6 +630,8 @@ function buildTrialRecord(params: {
     failedFacts: [...result.failedFacts],
     verifierErrors: result.verifierErrors,
     artifactSha256: computeArtifactSha256(result.artifactText),
+    outputLines: result.artifactText ? result.artifactText.split(/\r?\n/).length : 0,
+    outputTokens: estimateTokens(result.artifactText),
     source: result.source,
     latencyMs: result.latencyMs,
     timestamp: result.timestamp,
@@ -638,6 +642,9 @@ export async function runHeldoutGeneralization(options: {
   readonly rootDir?: string;
   readonly timestampSlug?: string;
   readonly delayMs?: number;
+  readonly tsapiOnly?: boolean;
+  readonly outDir?: string;
+  readonly stateDir?: string;
 } = {}): Promise<{
   readonly outDir: string;
   readonly summaryPath: string;
@@ -646,15 +653,20 @@ export async function runHeldoutGeneralization(options: {
 }> {
   const rootDir = options.rootDir ?? process.cwd();
   const delayMs = options.delayMs ?? 3000;
+  const tsapiOnly = options.tsapiOnly ?? false;
 
   const nowTag = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16) + 'Z';
   const timestampSlug = options.timestampSlug ?? nowTag;
 
-  const outDir = path.join(rootDir, 'out', 'v4', 'sweeps', `heldout-gen-${timestampSlug}`);
+  const outDir = options.outDir
+    ? path.resolve(rootDir, options.outDir)
+    : path.join(rootDir, 'out', 'v4', 'sweeps', `heldout-gen-${timestampSlug}`);
   fs.mkdirSync(outDir, { recursive: true });
 
   const sweepsStateRoot = path.join(rootDir, '.axiom-state', 'runs-v4', 'sweeps');
-  const heldoutStateDir = path.join(sweepsStateRoot, `heldout-gen-${timestampSlug}`);
+  const heldoutStateDir = options.stateDir
+    ? path.resolve(rootDir, options.stateDir)
+    : path.join(sweepsStateRoot, `heldout-gen-${timestampSlug}`);
   fs.mkdirSync(heldoutStateDir, { recursive: true });
 
   const sweepRefDir = path.join(rootDir, 'out', 'v4', 'sweeps', '2026-11-26T14-45Z');
@@ -1000,39 +1012,41 @@ export async function runHeldoutGeneralization(options: {
     toCacheEntry: (tsSource, base) => ({ tsSource, ...base }),
   });
 
-  await runCartridgePair<PolicyAbacTask, CachedPolicyTrialEntry>({
-    cartridgeId: 'policy-abac-v4',
-    cartridgeLabel: 'Policy-as-Code ABAC',
-    prefix: 'policy-abac',
-    tasks: policyTasks,
-    baseLessonsById: policyBaseLessons,
-    canonicalRules: policyCanonical,
-    rankedMap: policyRanked,
-    assemblePrompt: ({ retrievedRuleIds, lessonsById, canonicalRules }) =>
-      assemblePolicyPromptWithOptionalCompaction({
-        retrievedRuleIds,
-        lessonsById,
-        canonicalRules,
-        cartridge: policyCartridge,
-        enforceCanonicalLock: true,
-        compact: true,
-      }),
-    extractArtifactText: (entry) => entry.policyText,
-    evaluateLocally: async (task, policyText) =>
-      policyCartridge.evaluate(task, policyText),
-    runLiveGeneration: async (task, sysPrompt, modelId, provider) => {
-      const userPrompt = `Task ${task.id} (${task.domain}): ${task.title}\n${task.prompt}`;
-      const gen = await generatePolicyViaLlm(
-        modelId,
-        sysPrompt,
-        userPrompt,
-        0,
-        provider as PolicyProviderOverride
-      );
-      return { artifactText: gen.policyText, latencyMs: gen.latencyMs };
-    },
-    toCacheEntry: (policyText, base) => ({ policyText, ...base }),
-  });
+  if (!tsapiOnly) {
+    await runCartridgePair<PolicyAbacTask, CachedPolicyTrialEntry>({
+      cartridgeId: 'policy-abac-v4',
+      cartridgeLabel: 'Policy-as-Code ABAC',
+      prefix: 'policy-abac',
+      tasks: policyTasks,
+      baseLessonsById: policyBaseLessons,
+      canonicalRules: policyCanonical,
+      rankedMap: policyRanked,
+      assemblePrompt: ({ retrievedRuleIds, lessonsById, canonicalRules }) =>
+        assemblePolicyPromptWithOptionalCompaction({
+          retrievedRuleIds,
+          lessonsById,
+          canonicalRules,
+          cartridge: policyCartridge,
+          enforceCanonicalLock: true,
+          compact: true,
+        }),
+      extractArtifactText: (entry) => entry.policyText,
+      evaluateLocally: async (task, policyText) =>
+        policyCartridge.evaluate(task, policyText),
+      runLiveGeneration: async (task, sysPrompt, modelId, provider) => {
+        const userPrompt = `Task ${task.id} (${task.domain}): ${task.title}\n${task.prompt}`;
+        const gen = await generatePolicyViaLlm(
+          modelId,
+          sysPrompt,
+          userPrompt,
+          0,
+          provider as PolicyProviderOverride
+        );
+        return { artifactText: gen.policyText, latencyMs: gen.latencyMs };
+      },
+      toCacheEntry: (policyText, base) => ({ policyText, ...base }),
+    });
+  }
 
   const totalTasksPerArm = rows.reduce((s, r) => s + r.armA.taskCount, 0);
   const armAPassCount = rows.reduce((s, r) => s + r.armA.fullTaskPassCount, 0);
@@ -1153,6 +1167,18 @@ export async function runHeldoutGeneralization(options: {
       );
     }
   }
+  mdLines.push(
+    '',
+    '## Arm B Output Line & Token Stats',
+    '',
+    '| Task ID | Cartridge | Model | Status | Output Lines | Output Tokens | Source |',
+    '| :--- | :--- | :--- | :---: | :---: | :---: | :---: |'
+  );
+  for (const t of allTrials.filter((tr) => tr.arm === 'B_shadow_enforcer')) {
+    mdLines.push(
+      `| ${t.taskId} | ${t.cartridgeId} | \`${t.modelId}\` | ${t.fullTaskPass ? 'PASS' : 'FAIL'} (${t.passedFactsCount}/${t.boundFactsCount}) | ${t.outputLines} | ${t.outputTokens} | ${t.source} |`
+    );
+  }
   mdLines.push('');
 
   fs.writeFileSync(summaryPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
@@ -1174,16 +1200,28 @@ const isEntrypoint =
 if (isEntrypoint) {
   const delayIdx = process.argv.indexOf('--delay-ms');
   const tsIdx = process.argv.indexOf('--timestamp');
+  const outDirIdx = process.argv.indexOf('--out-dir');
+  const stateDirIdx = process.argv.indexOf('--state-dir');
   const delayMs =
     delayIdx >= 0 && process.argv[delayIdx + 1]
       ? Number(process.argv[delayIdx + 1])
       : 3000;
   const timestampSlug =
     tsIdx >= 0 && process.argv[tsIdx + 1] ? process.argv[tsIdx + 1] : undefined;
+  const outDir =
+    outDirIdx >= 0 && process.argv[outDirIdx + 1] ? process.argv[outDirIdx + 1] : undefined;
+  const stateDir =
+    stateDirIdx >= 0 && process.argv[stateDirIdx + 1]
+      ? process.argv[stateDirIdx + 1]
+      : undefined;
+  const tsapiOnly = process.argv.includes('--tsapi-only');
 
   runHeldoutGeneralization({
     delayMs,
+    tsapiOnly,
     ...(timestampSlug ? { timestampSlug } : {}),
+    ...(outDir ? { outDir } : {}),
+    ...(stateDir ? { stateDir } : {}),
   }).catch((err) => {
     console.error(err);
     process.exit(1);
